@@ -1,39 +1,53 @@
 # Orange Fitness
 
-**Website institucional de uma academia, desenvolvido como projeto prático de formação em Desenvolvimento Front-End.**
+Website institucional de academia desenvolvido como projeto prático durante a formação em Desenvolvimento Front-End promovida pela Proz.
 
-O **Orange Fitness** é um projeto acadêmico desenvolvido durante o treinamento em Desenvolvimento Front-End promovido pela Proz. O desafio consistiu em planejar e construir um website do zero, aplicando os conhecimentos adquiridos ao longo da formação.
+O **Orange Fitness** simula a presença digital de uma academia, reunindo apresentação institucional, informações sobre instalações e programas de treinamento, conteúdos e recursos para interação com visitantes.
 
-A aplicação simula a presença digital de uma academia, reunindo informações institucionais, apresentação das instalações, programas de treinamento e recursos voltados à experiência dos visitantes.
+<p align="center">
+  <img src="docs/images/Imagem%20do%20projeto.png" alt="Imagem original do projeto Orange Fitness" width="800">
+</p>
 
-![Página inicial da Orange Fitness](assets/images/carrosel%201.jpg)
+<p align="center">
+  <a href="https://orangefitness.netlify.app/"><strong>Acessar o site publicado</strong></a>
+</p>
+
+## Visão geral
+
+O projeto foi desenvolvido para praticar a construção de um website multipágina, aplicando HTML, CSS e JavaScript na estrutura, apresentação visual e interatividade da aplicação.
 
 ## Funcionalidades e páginas
 
-O projeto reúne diferentes páginas e recursos de navegação:
-
 - **Página inicial:** apresentação da academia, carrossel de imagens das instalações, horário de funcionamento e mapa de localização.
-- **Quem Somos:** página institucional sobre a academia.
-- **Galeria:** espaço para apresentação de imagens.
+- **Quem Somos:** conteúdo institucional sobre a academia.
+- **Galeria:** apresentação de imagens dos ambientes e atividades.
 - **Programas de treinamento:** página dedicada aos programas oferecidos.
-- **Blog:** área de conteúdo.
-- **Depoimentos:** página para apresentação de depoimentos.
+- **Blog:** área destinada a conteúdos.
+- **Depoimentos:** seção para apresentação de depoimentos.
 - **Perguntas frequentes:** seção de dúvidas.
 - **Contato:** formulário com validação dos campos.
 - **Área de membros e login:** páginas de acesso e informações para membros.
 - **Carrinho de compras:** seleção de planos e adicionais, cálculo do total e armazenamento dos itens no navegador.
 - **Pagamento:** página demonstrativa relacionada ao fluxo do carrinho.
 
-> **Observação:** o projeto é uma demonstração front-end. O código do formulário de contato não realiza envio para um servidor, e o fluxo de pagamento não representa uma integração real com uma instituição financeira ou gateway de pagamento.
+> **Limitações da demonstração:** o projeto é predominantemente front-end. O formulário de contato não envia dados para um servidor, e o fluxo de pagamento não possui integração real com instituição financeira ou gateway de pagamento.
 
-## Tecnologias utilizadas
+## Tecnologias e recursos
 
-- **HTML5:** estruturação das páginas.
-- **CSS3:** estilos, organização visual e layout.
-- **JavaScript:** interações, validações, navegação e lógica do carrinho.
-- **jQuery e Slick Carousel:** recursos utilizados no carrossel de imagens.
-- **Ionicons e Font Awesome:** ícones da interface.
-- **LocalStorage:** armazenamento local dos dados do carrinho no navegador.
+- **HTML5** — estruturação das páginas.
+- **CSS3** — estilos, organização visual e layouts.
+- **JavaScript** — interações, validações, navegação e lógica do carrinho.
+- **jQuery e Slick Carousel** — carrossel de imagens.
+- **Ionicons e Font Awesome** — ícones da interface.
+- **LocalStorage** — persistência local dos itens do carrinho no navegador.
+
+## Captura do projeto
+
+A imagem original do projeto foi preservada e está organizada na pasta de documentação:
+
+- `docs/images/Imagem do projeto.png` — imagem de apresentação do Orange Fitness.
+
+Os arquivos visuais utilizados pelo próprio site permanecem em `assets/images/`, mantendo a estrutura necessária para o funcionamento das páginas.
 
 ## Organização do projeto
 
@@ -45,6 +59,9 @@ O projeto reúne diferentes páginas e recursos de navegação:
 │   ├── MySQL/
 │   ├── images/
 │   └── pages/
+├── docs/
+│   └── images/
+│       └── Imagem do projeto.png
 ├── index.html
 └── README.md
 ```
@@ -53,34 +70,35 @@ O projeto reúne diferentes páginas e recursos de navegação:
 - `assets/pages/`: páginas internas do website.
 - `assets/CSS/`: folhas de estilo.
 - `assets/JS/`: scripts JavaScript.
-- `assets/images/`: imagens e recursos visuais.
+- `assets/images/`: imagens e recursos utilizados pelo site.
+- `docs/images/`: imagens destinadas à documentação do projeto.
 
 ## Como executar localmente
 
-1. Faça o clone do repositório:
+1. Clone o repositório:
 
    ```bash
    git clone https://github.com/fisiofaz/Acadeima_Orange_Fitniss.git
    ```
 
-2. Entre na pasta do projeto:
+2. Acesse a pasta:
 
    ```bash
    cd Acadeima_Orange_Fitniss
    ```
 
-3. Abra o arquivo `index.html` no navegador. Se preferir, utilize a extensão **Live Server** no Visual Studio Code.
+3. Abra o arquivo `index.html` no navegador ou utilize a extensão **Live Server** no Visual Studio Code.
 
-## Objetivo e aprendizados
+## Aprendizados
 
-O desenvolvimento do Orange Fitness proporcionou prática em:
+O desenvolvimento deste projeto proporcionou prática em:
 
-- Estruturação de páginas com HTML.
-- Criação de layouts e estilos com CSS.
-- Manipulação do DOM e eventos com JavaScript.
-- Organização de um website com múltiplas páginas.
-- Implementação de componentes interativos, formulários e carrinho de compras.
-- Utilização de bibliotecas externas para recursos visuais e interatividade.
+- Estruturação de websites com múltiplas páginas.
+- Criação de layouts e estilos com HTML e CSS.
+- Manipulação do DOM e tratamento de eventos com JavaScript.
+- Implementação de formulários e validações no navegador.
+- Desenvolvimento de interações para carrinho de compras.
+- Integração de bibliotecas externas para recursos visuais e interatividade.
 
 ## Autor
 
