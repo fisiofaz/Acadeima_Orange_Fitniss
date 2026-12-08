@@ -54,11 +54,13 @@ Os arquivos visuais utilizados pelo próprio site permanecem em `assets/images/`
 ```text
 .
 ├── assets/
-│   ├── CSS/
-│   ├── JS/
-│   ├── MySQL/
+│   ├── css/
+│   │   └── components/
 │   ├── images/
+│   ├── js/
 │   └── pages/
+├── database/
+│   └── orange_fitness_schema.sql
 ├── docs/
 │   └── images/
 │       └── Imagem do projeto.png
@@ -66,12 +68,14 @@ Os arquivos visuais utilizados pelo próprio site permanecem em `assets/images/`
 └── README.md
 ```
 
-- `index.html`: página inicial.
+- `index.html`: página inicial do website.
+- `assets/css/`: folhas de estilo CSS.
+- `assets/css/components/`: estilos organizados por componentes e páginas.
+- `assets/js/`: scripts JavaScript responsáveis pelas funcionalidades.
+- `assets/images/`: imagens e recursos visuais utilizados pelo site.
 - `assets/pages/`: páginas internas do website.
-- `assets/CSS/`: folhas de estilo.
-- `assets/JS/`: scripts JavaScript.
-- `assets/images/`: imagens e recursos utilizados pelo site.
-- `docs/images/`: imagens destinadas à documentação do projeto.
+- `database/`: arquivo SQL com a estrutura do banco de dados do projeto.
+- `docs/images/`: imagens utilizadas na documentação e apresentação do projeto.
 
 ## Como executar localmente
 
