@@ -1,16 +1,58 @@
 :root {
   font-size: 62.5%;
-  --bg-img: linear-gradient(to bottom right, var(--color-p), var(--color-geral));
-  --color-primary: #dba0a0;
-  --color-sub:#5c0707;
-  --color-p: #000;
-  --color-bt: #d80f0f;
-  --color-text: #fff;
-  --color-icon: #512b1f;
-  --color-geral:  rgba(231,81,11,1);
-  --color-secundary: #e7510b;
+
+  /* Identidade visual */
+  --color-primary: #E7510B;
+  --color-secondary: #C94408;
+  --color-background: #111111;
+  --color-surface: #FFFFFF;
+  --color-text: #222222;
+  --color-text-light: #FFFFFF;
+  --color-muted: #F4F4F4;
+  --color-border: #DDDDDD;
+
+  /* Compatibilidade com o CSS existente */
+  --color-p: var(--color-background);
+  --color-geral: var(--color-primary);
+  --color-secundary: var(--color-primary);
+  --color-bt: var(--color-secondary);
+  --color-icon: #512B1F;
+  --color-sub: #5C0707;
+
+  /* Gradientes */
+  --bg-img: linear-gradient(to bottom right,
+      var(--color-background),
+      var(--color-primary));
+
+  /* Tipografia */
+  --font-primary: 'Roboto', sans-serif;
+
+  /* Espaçamentos */
+  --spacing-xs: 0.4rem;
+  --spacing-sm: 0.8rem;
+  --spacing-md: 1.6rem;
+  --spacing-lg: 2.4rem;
+  --spacing-xl: 3.2rem;
+
+  /* Bordas */
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.6rem;
 }
 
-body, button, input, label, h1, h2, h3, h5, h6, p, span{
-  font-family: 'Roboto', sans-serif;
+body,
+button,
+input,
+textarea,
+select,
+label,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span {
+  font-family: var(--font-primary);
 }

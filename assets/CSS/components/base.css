@@ -1,46 +1,59 @@
+/* Estrutura geral */
 body {
-  background-image: var(--bg-img); /* Adicione sua imagem de fundo desejada */
+  min-height: 100vh;
+  background-image: var(--bg-img);
   background-size: cover;
+  background-attachment: fixed;
+  color: var(--color-text);
 }
+
+/* Conteúdo principal */
 main {
-  background-color:  #fff;
+  width: 100%;
+  min-height: 60vh;
+  margin-inline: auto;
+  background-color: var(--color-surface);
   text-align: center;
 }
 
+/* Cabeçalho interno */
 .herder {
   display: flex;
   position: relative;
-  top: 0px;
-  left: 0px;
+  align-items: center;
+  justify-content: center;
 }
 
+/* Título do cabeçalho */
 .herder h1 {
   position: absolute;
   top: 1rem;
   right: 40%;
-  color: var(--color-text);
+  color: var(--color-text-light);
 }
 
+/* Título de treinamento */
 .herderTraining {
-  font-size: 3em;
+  font-size: 3rem;
   font-weight: 700;
-  line-height: 1.6rem;
-  margin: 2rem;
+  line-height: 1.2;
+  margin: var(--spacing-lg);
   text-align: center;
 }
 
+/* Títulos das seções */
 h2 {
-  font-size: 2rem;
-  height: 10rem;
-  line-height: 1.6rem;
-  color: var(--color-sub);
-  border-bottom: .2rem solid var(--color-icon);
-  padding: 3.6rem 0 1.8rem;
+  height: auto;
+  font-size: 2.4rem;
+  line-height: 1.3;
+  color: var(--color-secondary);
+  border-bottom: 0.2rem solid var(--color-primary);
+  padding: var(--spacing-lg) 0 var(--spacing-md);
   margin: 0 auto;
 }
 
+/* Parágrafos */
 p {
   font-size: 1.6rem;
-  line-height: 1.5;
-  padding-top: 2rem;
+  line-height: 1.6;
 }

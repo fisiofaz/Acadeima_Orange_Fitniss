@@ -1,10 +1,82 @@
+/* Box sizing previsível */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Reset básico */
 * {
-  padding: 0;
   margin: 0;
-  vertical-align: baseline;
-  list-style: none;
-  border: 0;
-  font-size: 16px;
+  padding: 0;
+}
+
+/* Configuração do documento */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Elementos principais */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Imagens e mídias */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Formulários */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Botões */
+button {
+  cursor: pointer;
+}
+
+/* Links */
+a {
+  color: inherit;
   text-decoration: none;
 }
 
+/* Listas */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Títulos e textos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+}
+
+/* Evita estouro de texto */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
