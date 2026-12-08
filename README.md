@@ -74,7 +74,7 @@ Os arquivos visuais utilizados pelo próprio site permanecem em `assets/images/`
 - `assets/js/`: scripts JavaScript responsáveis pelas funcionalidades.
 - `assets/images/`: imagens e recursos visuais utilizados pelo site.
 - `assets/pages/`: páginas internas do website.
-- `database/`: arquivo SQL com a estrutura do banco de dados do projeto.
+- `database/`: esquema SQL do banco de dados, utilizando sintaxe compatível com PostgreSQL.
 - `docs/images/`: imagens utilizadas na documentação e apresentação do projeto.
 
 ## Como executar localmente
