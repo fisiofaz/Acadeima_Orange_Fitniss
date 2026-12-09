@@ -1,70 +1,84 @@
-const searchWrapper = document.querySelector('.search-box');
+const searchWrappers = document.querySelectorAll('.search-box');
 
-if (searchWrapper) {
-  const inputBox = searchWrapper.querySelector('input');
+searchWrappers.forEach((searchWrapper) => {
+  const inputBox = searchWrapper.querySelector('.search-text');
   const sugestBox = searchWrapper.querySelector('.list');
   const icon = searchWrapper.querySelector('.icon');
 
-  if (inputBox && sugestBox && icon ) {
-    function openSearch(term) {
-      const searchTerm = term.trim();
+  if (!inputBox || !sugestBox || !icon) return;
 
-      if (!searchTerm) return;
+  function openSearch(term) {
+    const searchTerm = term.trim();
 
-      const searchUrl = new URL('https://www.google.com/search');
-      searchUrl.searchParams.set('q', searchTerm);
+    if (!searchTerm) return;
 
-      window.open(searchUrl.toString(), '_blank', 'noopener,noreferrer');
-    }
+    const searchUrl = new URL('https://www.google.com/search');
+    searchUrl.searchParams.set('q', searchTerm);
 
-    function showSuggestions(list) {
-      sugestBox.replaceChildren();
-
-      const suggestions = list.length ? list : [inputBox.value];
-
-      suggestions.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-
-        li.addEventListener('click', () => {
-          inputBox.value = item;
-          searchWrapper.classList.remove('active');
-        });
-
-        sugestBox.appendChild(li);
-      });
-    }
-
-    inputBox.addEventListener('input', () => {
-      const userData = inputBox.value.trim();
-
-      if (!userData) {
-        searchWrapper.classList.remove('active');
-        sugestBox.replaceChildren();
-        return;
-      }
-
-      const suggestions = suggestion.filter((item) =>
-        item.toLocaleLowerCase().startsWith(userData.toLocaleLowerCase())
-      );
-
-      showSuggestions(suggestions);
-      searchWrapper.classList.add('active');
-    });
-
-     inputBox.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
-        openSearch(inputBox.value);
-      }
-
-      if (event.key === 'Escape') {
-        searchWrapper.classList.remove('active');
-      }
-    });
-
-    icon.addEventListener('click', () => {
-      openSearch(inputBox.value);
-    });
-
+    window.open(searchUrl.toString(), '_blank', 'noopener,noreferrer');
   }
-}
+
+  function closeSuggestions() {
+    searchWrapper.classList.remove('active');
+  }
+
+  function showSuggestions(list) {
+    sugestBox.replaceChildren();
+
+    const suggestions = list.length ? list : [inputBox.value];
+
+    suggestions.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+
+      li.addEventListener('click', () => {
+        inputBox.value = item;
+        closeSuggestions();
+      });
+
+      sugestBox.appendChild(li);
+    });
+  }
+
+  inputBox.addEventListener('input', () => {
+    const userData = inputBox.value.trim();
+
+    if (!userData) {
+      closeSuggestions();
+      sugestBox.replaceChildren();
+      return;
+    }
+
+    const availableSuggestions =
+      typeof suggestion !== 'undefined' ? suggestion : [];
+
+    const filteredSuggestions = availableSuggestions.filter((item) =>
+      item.toLocaleLowerCase().startsWith(userData.toLocaleLowerCase())
+    );
+
+    showSuggestions(filteredSuggestions);
+    searchWrapper.classList.add('active');
+  });
+
+  inputBox.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      openSearch(inputBox.value);
+    }
+
+    if (event.key === 'Escape') {
+      closeSuggestions();
+    }
+  });
+
+  icon.addEventListener('click', () => {
+    openSearch(inputBox.value);
+  });
+
+  // Permite acionar a pesquisa pelo teclado
+  icon.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openSearch(inputBox.value);
+    }
+  });
+});
