@@ -1,12 +1,31 @@
-.herder .herderTraining {
-  color: var(--color-p);
+.herder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
 }
 
-.imgTestimony {
+.herder .imgTestimony {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: 36rem;
+  object-fit: contain;
   object-position: center;
+}
+
+.herder .herderTraining {
+  position: static;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem 1rem;
+  transform: none;
+  color: var(--color-secondary);
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  text-align: center;
+  text-shadow: none;
 }
 
 .testimony{
@@ -33,10 +52,6 @@
 @media screen and (max-width: 768px) {
   .herder {
     padding-top: 2rem;
-  }
-
-  .herder .herderTraining {
-
   }
 }
 
