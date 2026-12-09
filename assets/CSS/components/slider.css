@@ -54,7 +54,7 @@
   color: var(--color-text-light);
 }
 
-.slide__copy h6 {
+.slide__copy p {
   margin-top: 2rem;
   font-size: clamp(1.5rem, 1.8vw, 2rem);
   font-weight: 400;
@@ -63,7 +63,7 @@
   color: var(--color-text-light);
 }
 
-.slide__copy h6 strong {
+.slide__copy p strong {
   font-size: inherit;
   color: var(--color-primary);
 }
@@ -218,7 +218,7 @@
     font-size: 2.2rem;
   }
 
-  .slide__copy h6 {
+  .slide__copy p {
     margin-top: 1.5rem;
     font-size: 1.6rem;
     line-height: 1.5;
@@ -269,7 +269,7 @@
     font-size: 1.8rem;
   }
 
-  .slide__copy h6 {
+  .slide__copy p {
     font-size: 1.4rem;
   }
 
