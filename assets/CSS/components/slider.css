@@ -1,167 +1,293 @@
+/* ========================================
+   CARROSSEL PRINCIPAL
+======================================== */
+
 .slide {
-  height: calc(100vh - 7.75rem);
   position: relative;
+  height: clamp(42rem, 75vh, 75rem);
+  min-height: 42rem;
+  overflow: hidden;
+  background-color: var(--color-background);
 }
+
 .slide__background-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.6;
+  opacity: 0.65;
+}
+
+/* Sobreposição para melhorar a leitura */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.05) 20%,
+      rgba(0, 0, 0, 0.78) 100%);
+  pointer-events: none;
 }
 
 .slide__copy {
   position: absolute;
-  top: 6rem;
-  left: 50vw;
-  right: 3rem;
+  z-index: 2;
+  top: 50%;
+  right: 7%;
+  width: min(48%, 65rem);
+  transform: translateY(-50%);
+  color: var(--color-text-light);
+  text-align: right;
 }
+
 .slide__copy h1 {
-  font-size: 3rem;
-  line-height: 4rem;
-  color: var(--color-text);
+  font-size: clamp(2.4rem, 3vw, 4.2rem);
+  line-height: 1.2;
+  color: var(--color-text-light);
 }
 
 .slide__copy h2 {
-  font-size: 2.8rem;
-  color: var(--color-text);
-  padding-top: 5rem;
+  margin-top: 2rem;
+  padding: 0 0 1rem;
+  border-bottom: 0.2rem solid var(--color-primary);
+  font-size: clamp(2rem, 2.5vw, 3.2rem);
+  color: var(--color-text-light);
 }
 
-
 .slide__copy h6 {
-  font-size: 2.5rem;
+  margin-top: 2rem;
+  font-size: clamp(1.5rem, 1.8vw, 2rem);
   font-weight: 400;
-  line-height: 3rem;
-  padding-top: 3rem;
-  text-align: right;
-  color: var(--color-text);
-  letter-spacing: .2rem;
+  line-height: 1.6;
+  letter-spacing: 0.05rem;
+  color: var(--color-text-light);
 }
 
 .slide__copy h6 strong {
-  font-size: 3rem;
+  font-size: inherit;
   color: var(--color-primary);
 }
-.slider__next-arrow, .slider__prev-arrow {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 5px solid #fff;
-  border-right: unset;
-  border-bottom: unset;  
-  opacity: 0.9;
-}
 
-.slick-arrow {
-  display: none;
+/* ========================================
+   SETAS DO CARROSSEL
+======================================== */
+
+.slider__next-arrow,
+.slider__prev-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0.4rem solid #fff;
+  border-right: 0;
+  border-bottom: 0;
+  background: transparent;
+  opacity: 0.9;
+  cursor: pointer;
 }
 
 .slider__prev-arrow {
-  left: 1rem;
-  z-index: 1;
-  transform: rotate(-45deg);
+  left: 2rem;
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 .slider__next-arrow {
-  right: 1rem;
-  transform: rotate(135deg);
+  right: 2rem;
+  transform: translateY(-50%) rotate(135deg);
 }
 
-.slider__next-arrow::before, .slider__prev-arrow::before {
-  content: "";
+.slider__next-arrow::before,
+.slider__prev-arrow::before {
+  content: none;
 }
+
+.slider__next-arrow:hover,
+.slider__prev-arrow:hover {
+  opacity: 0.65;
+}
+
+/* ========================================
+   HORÁRIO DE FUNCIONAMENTO
+======================================== */
 
 .hours {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
-  padding: 4rem;
-  gap: 3rem;
+  gap: 4rem;
+  padding: 5rem 6%;
 }
 
 .hours__image {
-  width: 70rem;
+  width: 100%;
+  max-height: 42rem;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.hours__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .hours__copy h2 {
-  font-size: 4rem;
+  font-size: clamp(2.4rem, 3vw, 3.6rem);
 }
 
 .hours__copy p {
-  font-size: 3rem;
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+}
+
+/* ========================================
+   MAPA
+======================================== */
+
+.maps {
+  width: 100%;
+  padding: 0 6% 5rem;
 }
 
 .maps iframe {
-  height: 60rem;
-  width:100%;
-  border:0;
+  display: block;
+  width: 100%;
+  height: 42rem;
+  border: 0;
+  border-radius: var(--radius-lg);
 }
 
-/* Media query for 768px screens */
-@media (max-width: 768px) {
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+  .slide {
+    height: 60vh;
+    min-height: 38rem;
+  }
+
   .slide__copy {
-    top: 2rem;
-  }
- 
-  .slide__copy h1 {
-    font-size: 3rem;
-    line-height: 3rem;
-  }
-
-  .slide__copy h2 {
-    font-size: 3rem;
-    color: var(--color-text);
-  }
-
-  .slide__copy .slide__copy-sub1 {
-    color: var(--color-p);
-  }
-
-  .slide__copy h6 {
-    font-size: 2rem;
+    right: 7%;
+    width: 55%;
   }
 
   .hours {
-    display: block;
-  }
-
-  .hours__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    gap: 2.5rem;
+    padding: 4rem 4%;
   }
 }
 
+/* ========================================
+   CELULARES
+======================================== */
 
-/* Media query for 375px screens */
-@media (max-width: 375px) {
-  .slide__copy h1 {
-    font-size: 2rem;
-    line-height: 3rem;
+@media (max-width: 768px) {
+  .slide {
+    height: 55vh;
+    min-height: 38rem;
+    max-height: 52rem;
   }
- 
+
+  .slide__background-image {
+    object-position: center;
+  }
+
+  .slide::after {
+    background: rgba(0, 0, 0, 0.58);
+  }
+
+  .slide__copy {
+    top: 50%;
+    right: 8%;
+    left: 8%;
+    width: auto;
+    transform: translateY(-50%);
+    text-align: center;
+  }
+
+  .slide__copy h1 {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    line-height: 1.3;
+  }
+
   .slide__copy h2 {
-    font-size: 1.7rem;
-    line-height: 2rem;
-    color: var(--color-text);
+    margin-top: 1.5rem;
+    font-size: 2.2rem;
   }
 
   .slide__copy h6 {
-    font-size: 1.5rem;
-    line-height: 1.7rem;
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    text-align: center;
   }
 
-  .slide__copy h6 strong {
-    font-size: 1.5rem;
-    color: var(--color-p);
+  .slider__prev-arrow {
+    left: 1.2rem;
+  }
+
+  .slider__next-arrow {
+    right: 1.2rem;
+  }
+
+  .hours {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 3rem 5%;
+  }
+
+  .hours__image {
+    max-height: 32rem;
+  }
+
+  .maps {
+    padding: 0 5% 3rem;
+  }
+
+  .maps iframe {
+    height: 32rem;
+  }
+}
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 375px) {
+  .slide {
+    min-height: 35rem;
+  }
+
+  .slide__copy h1 {
+    font-size: 2rem;
+  }
+
+  .slide__copy h2 {
+    font-size: 1.8rem;
+  }
+
+  .slide__copy h6 {
+    font-size: 1.4rem;
+  }
+
+  .slider__prev-arrow,
+  .slider__next-arrow {
+    width: 2rem;
+    height: 2rem;
   }
 
   .hours__copy h2 {
-    font-size: 2.4rem;
+    font-size: 2.2rem;
   }
 
   .hours__copy p {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
+  }
+
+  .maps iframe {
+    height: 26rem;
   }
 }
