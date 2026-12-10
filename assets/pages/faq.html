@@ -3,85 +3,124 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="description"
+      content="Confira as respostas às dúvidas mais frequentes sobre a Orange Fitness, nossos planos e programas de treinamento." />
+    <meta name="theme-color" content="#E7510B" />
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
     <link rel="stylesheet" href="../css/style.css">
     <link rel="shortcut icon" href="../images/3734orangelogo4.ico" type="image/x-icon">
-    <title>Perguntas Frequentes (FAQ)</title>
-    
+  
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  
+    <title>Perguntas Frequentes | Orange Fitness</title>
   </head>
   <body>
-    <nav>
-      <div class= "overlay" id="myNav">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>    
-        <div class="linkPrimarary">
-        <a href="tel:0800 6060 415" class="linkPrimarary-tel">TELEVENDAS 0800 6060 415</a>
-        <a href="./blog.html"  rel="noopener noreferrer">Blog</a>
-        <a href="./depoimentos.html"  rel="noopener noreferrer">Depoimentos</a>
-        <a href="./contato.html"  rel="noopener noreferrer">Contato</a>
-        </div>      
-        <div class="linkSecundary">    
-          <div class="logo">
-            <a href="../../index.html" rel="noopener noreferrer">
-              <img src="../images/orangelogozero.png" alt="logo tipo da orange academia">
-            </a>     
-          </div>      
-         
-        <div class="linkSecundary-button">
-          <div class="linkSecundary-button-img">
-            <img src="../images/entrar-avatar.png" alt="login-user-name">
-          </div>                
-          <div class="linkSecundary-button-menu">
-            <h3>Bem-vindo</h3>
-            <div class="linkSecundary-button-login">
-              <a href="./loginMembros.html" title="Entre">Entre</a> 
-                            ou 
-              <a href="./loginMembros.html" title="Cadastre-se">Cadastre-se</a>
-            </div>   
-          </div>   
-        </div>  
-        </div>      
-        <div class="menuLinks overlay-content">               
-          <a href="./carrinho.html">Produtos</a></li>
-          <a href="./galeria.html">Galeria</a></li>
+    <nav class="site-header">
+      <div class="header-top">
+        <a href="tel:08006060415">TELEVENDAS 0800 6060 415</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./depoimentos.html">Depoimentos</a>
+        <a href="./contato.html">Contato</a>
+      </div>
+    
+      <div class="header-main">
+        <div class="header-logo">
+          <a href="../../index.html">
+            <img src="../images/orangelogozero.png" alt="Orange Fitness">
+          </a>
+        </div>
+    
+        <div class="header-search search-box">
+          <input type="search" class="search-text" placeholder="Pesquisar..." aria-label="Pesquisar">
+          <div class="list" aria-live="polite"></div>
+          <div class="icon" role="button" tabindex="0" aria-label="Pesquisar">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+        </div>
+    
+        <div class="header-actions">
+          <div class="header-user">
+            <img src="../images/entrar-avatar.png" alt="">
+            <div class="header-user-info">
+              <h3>Bem-vindo</h3>
+              <div class="header-user-links">
+                <a href="./loginMembros.html">Entre</a>
+                <span>ou</span>
+                <a href="./loginMembros.html">Cadastre-se</a>
+              </div>
+            </div>
+          </div>
+    
+          <a href="./carrinho.html" class="header-cart" aria-label="Abrir carrinho de compras">
+            <img src="../images/carrinho-de-compra.png" alt="">
+          </a>
+        </div>
+      </div>
+    
+      <div class="header-navigation" id="headerNavigation">
+        <button class="closebtn" type="button" aria-label="Fechar menu">&times;</button>
+    
+        <div class="header-mobile-top">
+          <a href="tel:08006060415">TELEVENDAS 0800 6060 415</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./depoimentos.html">Depoimentos</a>
+          <a href="./contato.html">Contato</a>
+        </div>
+    
+        <div class="header-mobile-actions">
+          <a href="./loginMembros.html">Entre ou Cadastre-se</a>
+        </div>
+    
+        <div class="header-mobile-links">
+          <a href="./carrinho.html">Produtos</a>
+          <a href="./sobre.html">Quem Somos</a>
+          <a href="./galeria.html">Galeria</a>
           <a href="./programas.html">Programas de Treinamento</a>
         </div>
       </div>
-      <button class="nav-button" onclick="openNav()" title="botão de menu">
+    
+      <button class="nav-button" type="button" aria-label="Abrir menu" aria-controls="headerNavigation"
+        aria-expanded="false">
         <i class="fa-solid fa-bars fa-2x"></i>
       </button>
     </nav>
     <main>
-      <div class="herder">     
-        <img src="../images/faq.jpg" alt="imagem de contato" class="imgFAQ">
-         
-       </div> 
-      <section class="faq">
-        
-        <h2>PERGUNTAS FREQUENTES (FAQ)</h2>
+      <div class="herder">
+        <img src="../images/faq.jpg" alt="Espaço da Orange Fitness" class="imgFAQ">
+      </div>
+    
+      <section class="faq" aria-labelledby="faq-title">
+        <h1 id="faq-title">PERGUNTAS FREQUENTES (FAQ)</h1>
+    
         <h2>Como faço para me inscrever na academia?</h2>
-        <p>
+        <p class="faq-pg">
           Você pode se inscrever pessoalmente em nossa recepção ou preenchendo o
           formulário de inscrição online em nosso site.
         </p>
-
+    
         <h2>Quais são os preços das assinaturas mensais?</h2>
-        <p>
+        <p class="faq-pg">
           Nossos preços variam dependendo do plano escolhido. Para obter
-          informações detalhadas sobre preços, entre em contato com nossa
-          equipe.
+          informações detalhadas sobre preços, entre em contato com nossa equipe.
         </p>
-
+    
         <h2>Qual é a política de cancelamento?</h2>
-        <p>
+        <p class="faq-pg">
           Você pode cancelar sua assinatura a qualquer momento, mas é necessário
           um aviso prévio de 30 dias. Entre em contato conosco para obter mais
           detalhes.
         </p>
-
+    
         <h2>Quais programas de treinamento estão disponíveis?</h2>
         <p class="faq-pg">
           Oferecemos uma variedade de programas, incluindo musculação, aulas de
-          grupo, ioga, e muito mais. Consulte a seção "Programas de Treinamento" para obter mais informações.
+          grupo, ioga, e muito mais. Consulte a seção "Programas de Treinamento"
+          para obter mais informações.
         </p>
       </section>
     </main>
@@ -206,5 +245,7 @@
   </section>     
     </footer>
     <script src="../js/header.js"></script>
+    <script src="../js/busca.js"></script>
+    <script src="../js/home.js"></script>
   </body>
 </html>

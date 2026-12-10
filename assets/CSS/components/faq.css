@@ -1,36 +1,89 @@
-.imgFAQ {
+/* IMAGEM PRINCIPAL */
+.herder {
+  position: relative;
   width: 100%;
-  height: 50rem;
+  overflow: hidden;
+}
 
-}.herder .herderFAQ {
-  color: var(--color-p);
+.herder .imgFAQ {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 35vw, 38rem);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* PERGUNTAS FREQUENTES */
+.faq {
+  width: 100%;
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 5vw, 6rem) clamp(2rem, 5vw, 4rem);
+  text-align: left;
+}
+
+.faq #faq-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.faq h2 {
+  height: auto;
+  margin: 0;
+  padding: 2rem 0 1rem;
+  color: var(--color-secondary);
+  font-size: clamp(1.8rem, 2vw, 2.2rem);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.faq h2:first-child {
+  margin-bottom: 1.5rem;
+  padding-top: 0;
+  color: var(--color-primary);
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  text-align: center;
+}
+
+.faq .faq-pg {
+  margin: 0;
+  padding: 1.2rem 0 1.5rem;
+  color: var(--color-text);
+  font-size: 1.6rem;
+  line-height: 1.7;
 }
 
 .faq-pg {
-  padding-bottom: 2rem;
+  padding-bottom: 0;
 }
 
-@media screen and (max-width: 768px) {
-  .faq p {
-    padding-left: 3rem;
-    padding-right: 3rem;
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .herder .imgFAQ {
+    height: 28rem;
+  }
+
+  .faq {
+    padding: 3.5rem 2.5rem;
   }
 }
 
-/* Media query for 375px screens */
 @media (max-width: 375px) {
-  
-  .imgFAQ {
-    height: auto;
+  .herder .imgFAQ {
+    height: 24rem;
+  }
+
+  .faq {
+    padding: 3rem 1.8rem;
   }
 
   .faq h2 {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    font-size: 1.8rem;
   }
 
   .faq p {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    font-size: 1.5rem;
   }
 }
