@@ -1,19 +1,34 @@
-.imgTraining {
+.herder {
+  position: relative;
   width: 100%;
-  height: 100%;
+  overflow: hidden;
+}
+
+.herder .imgTraining {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 40vw, 42rem);
   object-fit: cover;
   object-position: center;
 }
 
 .herder .herderTraining {
-  display: block;
-  font-size: 4rem;
-  top: 3rem;
-  line-height: 5.5rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 90%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #FFFFFF;
+  font-size: clamp(2.8rem, 4vw, 4.8rem);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .blogPost {
-  padding: 3rem;
+  padding: 3rem 3rem 0rem;
 }
 
 .blogPost h2 {
@@ -24,7 +39,8 @@
   font-size: 2rem;
   line-height: 1.5;
   color: var(--color-p);
-  text-align: center;;
+  text-align: center;
+  padding-top: 2rem;
 }
 .button {
   display: flex;
