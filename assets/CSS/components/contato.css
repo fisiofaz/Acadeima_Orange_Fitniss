@@ -1,197 +1,248 @@
-.main__contatc {
+/* ========================================
+   IMAGEM PRINCIPAL
+======================================== */
+
+.herder {
+  position: relative;
   width: 100%;
-  padding-bottom: 2rem;
+  overflow: hidden;
 }
 
 .herder .imgContact {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(24rem, 35vw, 38rem);
   object-fit: cover;
   object-position: center;
+}
+
+/* ========================================
+   SEÇÃO DE CONTATO
+======================================== */
+
+.main__contatc {
+  width: 100%;
+  padding-bottom: 0;
 }
 
 .contact {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  width: 100%;
   margin: 0;
-  margin-bottom: -2rem;
   padding: 0;
 }
 
+/* ========================================
+   INFORMAÇÕES DE CONTATO
+======================================== */
+
 .contact .contactInfo {
-  background-color: var(--color-text);
-  padding: 4rem ;
-}
-.contact .contactInfo h2 {
-  margin: 0;
-  margin-bottom: 1.875rem;
-  font-size: 2.4rem;
-  color: var(--color-sub);
-  line-height: 2.5rem;
+  display: flex;
+  justify-content: center;
+  padding: clamp(3rem, 5vw, 6rem);
+  background-color: #222222;
+  color: #FFFFFF;
 }
 
 .contactInfo__container {
-  float: right;
-  padding-right: 7.125rem;
+  width: 100%;
+  max-width: 55rem;
+}
+
+.contact .contactInfo h2 {
+  margin: 0 0 2.5rem;
+  padding-bottom: 1.5rem;
+  color: var(--color-primary);
+  font-size: clamp(2rem, 2.2vw, 2.6rem);
+  line-height: 1.3;
+  text-align: center;
 }
 
 .contactInfo span {
-  display: grid;
+  display: flex;
   align-items: center;
-  gap:2rem;
-  font-weight: 700;
-  line-height: 1.69rem;
-  font-family: 'Roboto', sans-serif;
+  gap: 1.8rem;
+  min-height: 6rem;
+  padding: 1.2rem 0;
+  color: #FFFFFF;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
 }
 
-.contactInfo span:nth-of-type(1) {
-  padding: 2rem 0;
+.contactInfo span img {
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
-.contactInfo span:nth-of-type(2) {
-  padding :2rem  0;
-}
-
-.contactInfo span:nth-of-type(3) {
-  padding: 2rem 0;
-}
-
-.contactInfo span:nth-of-type(4) {
-  padding: 2rem 0;
-  line-height: 3rem;
-  font-size: 1.8rem;
-  }
-
-.contactInfo span, .contactForm label, .contactForm input {
-  display: block;
-}
-
-.contactInfo__container, .contactForm__container {
-  width: 50%;
+.contactInfo span i {
+  width: 2.8rem;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  text-align: center;
 }
 
 .contactInfo h2:nth-of-type(2) {
-  margin-top: 3.75rem;  
+  margin-top: 3.5rem;
 }
 
-.contactForm {   
-  padding-right: 4rem;
-  background-color: var(--color-p);
-  color: var(--color-text);
+.contactInfo .contacInfo__container-conhecer {
+  font-size: clamp(1.9rem, 2vw, 2.4rem);
+}
+
+/* ========================================
+   FORMULÁRIO
+======================================== */
+
+.contact .contactForm {
+  padding: clamp(3rem, 5vw, 6rem);
+  background-color: #F4F4F4;
+  color: #222222;
 }
 
 .contactForm__container {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding-left: 3rem; 
-  margin: 0;
- 
+  max-width: 55rem;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .contactForm h2 {
-  margin-right: 2rem;
-  padding-top: 2rem;
-  margin-bottom: 2rem;
-  font-size: 2.5rem;
-  color: var(--color-text);
+  width: 100%;
+  margin: 0 0 2.5rem;
+  padding: 0 0 1.5rem;
+  color: #222222;
+  font-size: clamp(2rem, 2.2vw, 2.6rem);
+  line-height: 1.3;
+  text-align: center;
 }
 
 .contactForm label {
+  display: block;
+  margin-bottom: 0.8rem;
+  padding: 0;
+  color: #222222;
+  font-size: 1.5rem;
   font-weight: 700;
-  font-size: 1.6rem;
-  padding: 2rem 0;
 }
 
 .contactForm input {
+  display: block;
   width: 100%;
-  margin-bottom: 1.88rem;
-  background: unset;
-  border: unset;
-  border-bottom: 0.06rem solid #fff;
-  color: var(--color-text);
+  min-height: 4.5rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid #CCCCCC;
+  border-radius: 0.6rem;
+  background-color: #FFFFFF;
+  color: #222222;
   font-size: 1.5rem;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+.contactForm textarea {
+  width: 100%;
+  min-height: 14rem;
+  margin-top: 0.5rem;
+  padding: 1.2rem;
+  border: 1px solid #CCCCCC;
+  border-radius: 0.6rem;
+  background-color: #FFFFFF;
+  color: #222222;
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  resize: vertical;
 }
 
 .contactForm span {
   font-size: 1.2rem;
 }
 
-.contactForm__container #mensagem {
-  border-radius: 1.2rem;
-}
+/* ========================================
+   BOTÃO ENVIAR
+======================================== */
 
-.button {
-  display: flex;
+.contactForm .button {
+  display: inline-flex;
   justify-content: center;
   align-items: center;
+  align-self: flex-start;
+  min-width: 15rem;
+  margin: 2.5rem 0 0;
+  padding: 1.4rem 3.2rem;
   border: none;
-  padding: 16px 32px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  margin: 50px 4px;
-  border-radius: 2rem;
-  transition-duration: 0.4s;
-  cursor: pointer;
-  background-color: var(--color-bt);
-}
-
-.button a {
-  font-size: 1.4rem;
+  border-radius: 3rem;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: white;
-  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-.button:hover {
-  background-color: #ddd;
-  transform: scale(1.1);
+.contactForm .button:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-2px);
 }
 
-.button a:hover {
-  color: black;
-}
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
   .contact {
-    grid-template-columns: 1fr; /* Adjust the layout to a single column */
-    margin-bottom: -1rem; /* Modify negative margin if needed */
+    grid-template-columns: 1fr;
   }
+
   .contact .contactInfo,
   .contact .contactForm {
-    padding: 2rem; /* Adjust padding for smaller screens */
+    padding: 3.5rem 2.4rem;
   }
 
   .contactInfo__container,
   .contactForm__container {
-    width: 100%; /* Set width to full for smaller screens */
-    padding: 0; /* Adjust padding if needed */
-    margin-bottom: 2rem; /* Add space between sections */
+    width: 100%;
+    max-width: 55rem;
   }
 
   .contactInfo h2:nth-of-type(2) {
-    margin-top: 2rem; /* Modify spacing between headings */
+    margin-top: 2.5rem;
   }
 
-  .contactForm h2 {
-    margin-right: 0; /* Adjust margin if needed */
+  .contactForm .button {
+    align-self: center;
   }
-  
-  /* You can add more specific styles for smaller screens as needed */
 }
 
-/* Media query for 375px screens */
 @media (max-width: 375px) {
-  .header .herderTraining {
-    font-size: 1.5rem;
-    top: 1rem;
-    line-height: 4rem;
-  }
-  .imgContact {
-    height: auto;
+  .herder .imgContact {
+    height: 24rem;
   }
 
-  .contact .contacInfo__container .contacInfo__container-conhecer {
-    font-size: 2.1rem;
+  .contact .contactInfo,
+  .contact .contactForm {
+    padding: 2.5rem 1.8rem;
+  }
+
+  .contactInfo span {
+    gap: 1.2rem;
+    font-size: 1.4rem;
+  }
+
+  .contactInfo span img,
+  .contactInfo span i {
+    width: 2.4rem;
   }
 }
