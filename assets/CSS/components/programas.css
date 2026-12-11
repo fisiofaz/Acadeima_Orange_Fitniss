@@ -1,146 +1,165 @@
-.herderTraining__title  {
-  padding-bottom: 2rem;
+/* TÍTULO PRINCIPAL */
+.herderTraining__title {
+  padding: 4rem 2rem 3rem;
+  color: var(--color-primary);
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  text-align: center;
 }
 
+/* SEÇÕES DOS CARDS */
 .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 3rem;
   width: 100%;
-  margin: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;  
-  gap: 5rem;
-  padding-bottom: 2rem;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 2rem 3rem 4rem;
 }
+
+/* ESTRUTURA DO CARD */
 .flip-container {
-  width: 50rem;
+  width: 100%;
+  max-width: 50rem;
   height: 40rem;
   perspective: 1000px;
 }
 
 .flipper {
-	width: 100%;
-	height: 100%;
-	transform-style: preserve-3d;
-}
-
-.card-face__front-front .card-face__front-sub{
-  position: absolute;
-  z-index: 1;
-  left: 20rem;
-  top: 2rem;
-  color: #fff;
-  font-size: 3rem;
-  padding: 0;
-}
-.card-face__front .img__card{
   position: relative;
-  display: inline-block;
-  z-index: 0;
-  width: 50rem;
-  height: 40rem;
-  background-size: cover;
-  border-radius: 2rem;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
 }
 
-.card-face__back {
-  background-color: black;
+.flip-container:hover .flipper {
   transform: rotateY(180deg);
-  text-align: center;
-  color: #fff;
 }
 
-.card-face__back .card-face__black-sub {
-  font-size: 3rem;
-  text-align: center;
-  color: #fff;
-}
-
-.card-face__back.card-face__black-paragrapho {
-  text-align: center;
-  font-size: 2rem;
-  color: #fff;
-}
-
-.flipper{
-  position: relative;
-	width: 100%;
-	height: 100%;
-	transition: transform 0.8s;
-	transform-style: preserve-3d;
-}
-
-
-.flip-container:hover .flipper{
-	transform: rotateY(180deg);	
-}
-
-
-.card-face__front, .card-face__back{
-	position: absolute;
-	width: 100%;
-	height: 100%;
+/* FRENTE E VERSO */
+.card-face__front,
+.card-face__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.6rem;
   backface-visibility: hidden;
 }
 
-/* Media query for 375px screens */
-@media (max-width: 768px) {
-.herderTraining {
-    font-size: 4rem;
-    padding-bottom: 2rem;
-  }
+/* FRENTE */
+.card-face__front-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
 
+.card-face__front-front .card-face__front-sub {
+  position: absolute;
+  z-index: 1;
+  top: 2rem;
+  left: 0;
+  width: 100%;
+  padding: 1rem;
+  color: var(--color-text-light);
+  font-size: 3rem;
+  text-align: center;
+  text-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.8);
+}
+
+.card-face__front .img__card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* VERSO */
+.card-face__back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.5rem;
+  background: var(--color-background);
+  color: var(--color-text-light);
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.card-face__back .card-face__black-sub {
+  margin: 0 0 1rem;
+  color: var(--color-primary);
+  font-size: 3rem;
+  text-align: center;
+}
+
+.card-face__back .card-face__black-paragrapho {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 1.7rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* TABLETS */
+@media (max-width: 768px) {
   .cards {
-    width: 100%;
-    flex-direction: column;
-    margin: 0;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 2rem 2.5rem 3rem;
   }
 
   .flip-container {
-    width: 50rem;
-    height: 40rem;
+    max-width: 55rem;
+    height: 38rem;
   }
 }
 
-/* Media query for 375px screens */
-@media (max-width: 375px) {
-  .herderTraining {
-    font-size: 2.5rem;
+/* CELULARES */
+@media (max-width: 480px) {
+  .herderTraining__title {
+    padding: 3rem 1.5rem 2rem;
+    font-size: 2.8rem;
   }
 
   .cards {
-    width: 100%;
-    flex-direction: column;
-    margin: 0;
+    gap: 2.5rem;
+    padding: 1.5rem 1.8rem 3rem;
   }
 
   .flip-container {
-    width: 35rem;
-    height: 20rem;
+    height: 32rem;
   }
 
   .card-face__front-front .card-face__front-sub {
-    left: 10rem;
-  }
-  
-  .card-face__front .img__card{
-    width: 35rem;
-    height: 20rem;
+    top: 1.5rem;
+    font-size: 2.4rem;
   }
 
   .card-face__back {
-    padding: 0;
-  }
-  .card-face__back .card-face__black-sub {
-    font-size: 1.6rem;
-    margin: 0;
-    padding: 0.1rem;
+    gap: 0.7rem;
+    padding: 1.5rem;
   }
 
-   .card-face__back .card-face__black-paragrapho {
-    text-align: center;
+  .card-face__back .card-face__black-sub {
+    margin-bottom: 0.5rem;
+    font-size: 2.2rem;
+  }
+
+  .card-face__back .card-face__black-paragrapho {
     font-size: 1.4rem;
-    padding-top: 0;
-    margin: 0;
-    line-height: 2rem;
+    line-height: 1.4;
+  }
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+  .flipper {
+    transition: none;
   }
 }
