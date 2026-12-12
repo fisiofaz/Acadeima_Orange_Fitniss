@@ -1,29 +1,64 @@
-document.querySelector('.card-number-input').oninput = () =>{
-  document.querySelector('.card-number-box').innerText = document.querySelector('.card-number-input').value;
-}
 
-document.querySelector('.card-holder-input').oninput = () =>{
-  document.querySelector('.card-holder-name').innerText = document.querySelector('.card-holder-input').value;
-}
+document.addEventListener('DOMContentLoaded', () => {
+  const cardNumberInput = document.querySelector('.card-number-input');
+  const cardNumberBox = document.querySelector('.card-number-box');
 
-document.querySelector('.month-input').oninput = () =>{
-  document.querySelector('.exp-month').innerText = document.querySelector('.month-input').value;
-}
+  const cardHolderInput = document.querySelector('.card-holder-input');
+  const cardHolderName = document.querySelector('.card-holder-name');
 
-document.querySelector('.year-input').oninput = () =>{
-  document.querySelector('.exp-year').innerText = document.querySelector('.year-input').value;
-}
+  const monthInput = document.querySelector('.month-input');
+  const expMonth = document.querySelector('.exp-month');
 
-document.querySelector('.cvv-input').onmouseenter = () =>{
-  document.querySelector('.front').style.transform = 'perspective(1000px) rotateY(-180deg)';
-  document.querySelector('.back').style.transform = 'perspective(1000px) rotateY(0deg)';
-}
+  const yearInput = document.querySelector('.year-input');
+  const expYear = document.querySelector('.exp-year');
 
-document.querySelector('.cvv-input').onmouseleave = () =>{
-  document.querySelector('.front').style.transform = 'perspective(1000px) rotateY(0deg)';
-  document.querySelector('.back').style.transform = 'perspective(1000px) rotateY(180deg)';
-}
+  const cvvInput = document.querySelector('.cvv-input');
+  const cvvBox = document.querySelector('.cvv-box');
 
-document.querySelector('.cvv-input').oninput = () =>{
-  document.querySelector('.cvv-box').innerText = document.querySelector('.cvv-input').value;
-}
+  const front = document.querySelector('.front');
+  const back = document.querySelector('.back');
+
+  // Atualizar número do cartão
+  cardNumberInput.addEventListener('input', () => {
+    const digits = cardNumberInput.value
+      .replace(/\D/g, '')
+      .slice(0, 16);
+
+    const formattedNumber = digits.match(/.{1,4}/g)?.join(' ') || '';
+
+    cardNumberInput.value = formattedNumber;
+    cardNumberBox.innerText = formattedNumber || '#### #### #### ####';
+  });
+
+  // Atualizar nome do titular
+  cardHolderInput.addEventListener('input', () => {
+    cardHolderName.innerText =
+      cardHolderInput.value || 'NOME DO TITULAR';
+  });
+
+  // Atualizar validade
+  monthInput.addEventListener('change', () => {
+    expMonth.innerText = monthInput.value;
+  });
+
+  yearInput.addEventListener('change', () => {
+    expYear.innerText = yearInput.value;
+  });
+
+  // Atualizar CVV
+  cvvInput.addEventListener('input', () => {
+    cvvBox.innerText = cvvInput.value;
+  });
+
+  // Virar cartão ao entrar no campo CVV
+  cvvInput.addEventListener('focus', () => {
+    front.style.transform = 'perspective(1000px) rotateY(-180deg)';
+    back.style.transform = 'perspective(1000px) rotateY(0deg)';
+  });
+
+  // Retornar cartão ao sair do campo CVV
+  cvvInput.addEventListener('blur', () => {
+    front.style.transform = 'perspective(1000px) rotateY(0deg)';
+    back.style.transform = 'perspective(1000px) rotateY(180deg)';
+  });
+});

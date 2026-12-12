@@ -1,53 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="shortcut icon" href="../images/3734orangelogo4.ico" type="image/x-icon">
 
-  <title>Pagamento</title>
+  <title>Pagamento | Orange Fitness</title>
 
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  <nav>
-    <div class= "overlay" id="myNav">
-      <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>    
-      <div class="linkPrimarary">
-      <a href="tel:0800 6060 415" class="linkPrimarary-tel">TELEVENDAS 0800 6060 415</a>
-      <a href="./blog.html"  rel="noopener noreferrer">Blog</a>
-      <a href="./depoimentos.html"  rel="noopener noreferrer">Depoimentos</a>
-      <a href="./contato.html"  rel="noopener noreferrer">Contato</a>
-      </div>      
-      <div class="linkSecundary">    
-        <div class="logo">
-          <a href="../../index.html" rel="noopener noreferrer">
-            <img src="../images/orangelogozero.png" alt="logo tipo da orange academia">
-          </a>     
-        </div>     
-        
-      <div class="linkSecundary-button">
-        <div class="linkSecundary-button-img">
-          <img src="../images/entrar-avatar.png" alt="login-user-name">
-        </div>                
-        <div class="linkSecundary-button-menu">
-          <h3>Bem-vindo</h3>
-          <div class="linkSecundary-button-login">
-            <a href="./loginMembros.html" title="Entre">Entre</a> 
-                          ou 
-            <a href="/loginMembros.html" title="Cadastre-se">Cadastre-se</a>
-          </div>   
-        </div>  
-      </div>  
-      </div>      
-      <div class="menuLinks overlay-content">               
-        <a href="./carrinho.html">Produtos</a></li>
-        <a href="./galeria.html">Galeria</a></li>
+  <nav class="site-header">
+    <div class="header-top">
+      <a href="tel:08006060415">TELEVENDAS 0800 6060 415</a>
+      <a href="./blog.html">Blog</a>
+      <a href="./depoimentos.html">Depoimentos</a>
+      <a href="./contato.html">Contato</a>
+    </div>
+  
+    <div class="header-main">
+      <div class="header-logo">
+        <a href="../../index.html">
+          <img src="../images/orangelogozero.png" alt="Orange Fitness">
+        </a>
+      </div>
+  
+      <div class="header-search search-box">
+        <input type="search" class="search-text" placeholder="Pesquisar..." aria-label="Pesquisar">
+        <div class="list" aria-live="polite"></div>
+        <div class="icon" role="button" tabindex="0" aria-label="Pesquisar">
+          <ion-icon name="search-outline"></ion-icon>
+        </div>
+      </div>
+  
+      <div class="header-actions">
+        <div class="header-user">
+          <img src="../images/entrar-avatar.png" alt="">
+          <div class="header-user-info">
+            <h3>Bem-vindo</h3>
+            <div class="header-user-links">
+              <a href="./loginMembros.html">Entre</a>
+              <span>ou</span>
+              <a href="./loginMembros.html">Cadastre-se</a>
+            </div>
+          </div>
+        </div>
+  
+        <a href="./carrinho.html" class="header-cart" aria-label="Abrir carrinho de compras">
+          <img src="../images/carrinho-de-compra.png" alt="">
+        </a>
+      </div>
+    </div>
+  
+    <div class="header-navigation" id="headerNavigation">
+      <button class="closebtn" type="button" aria-label="Fechar menu">&times;</button>
+  
+      <div class="header-mobile-top">
+        <a href="tel:08006060415">TELEVENDAS 0800 6060 415</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./depoimentos.html">Depoimentos</a>
+        <a href="./contato.html">Contato</a>
+      </div>
+  
+      <div class="header-mobile-actions">
+        <a href="./loginMembros.html">Entre ou Cadastre-se</a>
+      </div>
+  
+      <div class="header-mobile-links">
+        <a href="./carrinho.html">Produtos</a>
+        <a href="./sobre.html">Quem Somos</a>
+        <a href="./galeria.html">Galeria</a>
         <a href="./programas.html">Programas de Treinamento</a>
       </div>
     </div>
-    <button class="nav-button" onclick="openNav()" title="botão de menu">
+  
+    <button class="nav-button" type="button" aria-label="Abrir menu" aria-controls="headerNavigation"
+      aria-expanded="false">
       <i class="fa-solid fa-bars fa-2x"></i>
     </button>
   </nav>
@@ -57,166 +86,214 @@
         <h1 class="pagamento__title-title"> Escolha a forma de pagamento</h1>
       </div>
       <div class="pagamento__icon">
-        <form id="paymentForm" class="pagamento__form">
-          <div class="pagamento__icon-pix" onclick="chargeStyle(this)">
-            <input type="radio" name="paymentMethod" value="pix" class="iconPix" >
-            <p class="pagamento__icon-paragrafo">Pix</p>
-          </div>
-          <div class="pagamento__icon-cartao" onclick="chargeStyle(this)">
-            <input type="radio" name="paymentMethod" value="cartao"  class="iconCartao" >
-            <p class="pagamento__icon-paragrafo">Cartão de Crédito</p>
-          </div>
-          <div class="pagamento__icon-boleto" onclick="chargeStyle(this)">
-            <input type="radio" name="paymentMethod" value="boleto"  class="iconBoleto" >
-            <p class="pagamento__icon-paragrafo">Boleto</p>
-          </div>
-        </form>      
+        <div class="pagamento__form" role="group" aria-label="Escolha a forma de pagamento">
+      
+          <label class="pagamento__icon-pix">
+            <input type="radio" name="paymentMethod" value="pix" class="iconPix">
+            <span class="pagamento__icon-paragrafo">Pix</span>
+          </label>
+      
+          <label class="pagamento__icon-cartao">
+            <input type="radio" name="paymentMethod" value="cartao" class="iconCartao">
+            <span class="pagamento__icon-paragrafo">Cartão de Crédito</span>
+          </label>
+      
+          <label class="pagamento__icon-boleto">
+            <input type="radio" name="paymentMethod" value="boleto" class="iconBoleto">
+            <span class="pagamento__icon-paragrafo">Boleto</span>
+          </label>
+      
+        </div>
       </div>
       <div class="form__pagamento">
-        <div id="pixForm" class="paymentDetails">
-          <h2 class="form_subTitie">Pix</h2>          
-          <label for="cabranca" class="form__pagamento-label-cobranca">
-            <input type="checkbox" name="Endereço de cobrança igual ao do cadastro" id="cobranca">
-            <span class="form__pagamento-span">Endereço de cobrança igual ao de cadastro.</span>
-          </label> 
-          <label for="cantrato" class="form__pagamento-label-contrato">
-            <input type="checkbox" name="Eu aceito o contrato" id="contrato">
-            <span class="form__pagamento-span">Eu aceito o contrato.</span> 
-          </label> 
+        <form id="pixForm" class="paymentDetails">
+          <h2 class="form_subTitie">Pix</h2>
+        
+          <label for="cobrancaPix" class="form__pagamento-label-cobranca">
+            <input type="checkbox" name="cobrancaPix" id="cobrancaPix">
+            <span class="form__pagamento-span">
+              Endereço de cobrança igual ao do cadastro.
+            </span>
+          </label>
+        
+          <label for="contratoPix" class="form__pagamento-label-contrato">
+            <input type="checkbox" name="contratoPix" id="contratoPix" required>
+            <span class="form__pagamento-span">
+              Eu aceito o contrato.
+            </span>
+          </label>
+        
           <div class="form__pagamento-chavePix">
             <div class="form__pagamento-chavePix-chavePix">
               <small>Valor em R$</small>
+        
               <div class="form__pagamento-chavePix-imput">
-                <input type="text" id="valorPix" name="valorPix" required="required" value=""> 
-              </div>  
-              <small>CPF/CNPJ</small> 
+                <input type="text" id="valorPix" name="valorPix" readonly required>
+              </div>
+        
+              <small>CPF/CNPJ</small>
+        
               <div class="form__pagamento-chavePix-imput">
-                <input type="text" id="chavePix" name="chavePix" required="required" placeholder="999.999.999-99" >                 
-              </div>    
+                <input type="text" id="chavePix" name="chavePix" placeholder="999.999.999-99" autocomplete="off" required>
+              </div>
             </div>
+        
             <div class="form__pagamento-button">
-              <button class="button" type="submit">GERAR CHAVE PIX</button>    
-            </div>               
-          </div> 
-        </div>
+              <button class="button" type="submit">
+                GERAR CHAVE PIX
+              </button>
+            </div>
+          </div>
+        </form>
         <div id="cartaoForm" class="paymentDetails">
           <div class="containerCard">
-            <div class="card-container">  
-                <div class="front">
-                    <div class="image">
-                        <img src="../images/chip.png" alt="">
-                        <img src="../images/visa.png" alt="">
-                    </div>
-                    <div class="card-number-box">################</div>
-                    <div class="flexbox">
-                        <div class="box">
-                            <span>Nº do cartão</span>
-                            <div class="card-holder-name">Nome do titular</div>
-                        </div>
-                        <div class="box">
-                            <span>Expira em</span>
-                            <div class="expiration">
-                                <span class="exp-month">mm</span>
-                                <span class="exp-year">aa</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>  
-                <div class="back">
-                    <div class="stripe"></div>
-                    <div class="box">
-                        <span>cvv</span>
-                        <div class="cvv-box"></div>
-                        <img src="image/visa.png" alt="">
-                    </div>
-                </div>  
-            </div>  
-            <form action="">
-                <div class="inputBox">
-                    <span>Número do cartão</span>
-                    <input type="text" maxlength="16" class="card-number-input" id="numeroCartaoCartao" >
+        
+            <div class="card-container">
+              <div class="front">
+                <div class="image">
+                  <img src="../images/chip.png" alt="Chip do cartão">
+                  <img src="../images/visa.png" alt="Bandeira do cartão">
                 </div>
-                <div class="inputBox">
-                    <span>Nome do cartão</span>
-                    <input type="text" class="card-holder-input" id="nomeTitularCartao">
-                </div>
+        
+                <div class="card-number-box">################</div>
+        
                 <div class="flexbox">
-                    <div class="inputBox">
-                        <span>Expira Mês</span>
-                        <select name="" id="" class="month-input">
-                            <option value="month" selected disabled>Mês</option>
-                            <option value="01">01</option>
-                            <option value="02">02</option>
-                            <option value="03">03</option>
-                            <option value="04">04</option>
-                            <option value="05">05</option>
-                            <option value="06">06</option>
-                            <option value="07">07</option>
-                            <option value="08">08</option>
-                            <option value="09">09</option>
-                            <option value="10">10</option>
-                            <option value="11">11</option>
-                            <option value="12">12</option>
-                        </select>
+                  <div class="box">
+                    <span>Nº do cartão</span>
+                    <div class="card-holder-name">Nome do titular</div>
+                  </div>
+        
+                  <div class="box">
+                    <span>Expira em</span>
+                    <div class="expiration">
+                      <span class="exp-month">mm</span>
+                      <span class="exp-year">aa</span>
                     </div>
-                    <div class="inputBox">
-                        <span>Expira Ano</span>
-                        <select name="" id="" class="year-input">
-                            <option value="year" selected disabled>Ano</option>
-                            <option value="2021">2021</option>
-                            <option value="2022">2022</option>
-                            <option value="2023">2023</option>
-                            <option value="2024">2024</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                            <option value="2027">2027</option>
-                            <option value="2028">2028</option>
-                            <option value="2029">2029</option>
-                            <option value="2030">2030</option>
-                        </select>
-                    </div>
-                    <div class="inputBox">
-                        <span>CVV</span>
-                        <input type="text" maxlength="4" class="cvv-input" id="codigoSegurancaCartao">                  
-                    </div>
-                </div>
-                <div class="form__cartaoCredit">
-                  <small>Valor em R$</small>
-                  <div class="form__cartaoCredit-imput">
-                    <input type="text" id="valorCartao" name="valorCacrtão" value="" required="required"> 
                   </div>
                 </div>
-                <input type="submit" value="Pagamento" class="submit-btn">
-            </form>  
+              </div>
+        
+              <div class="back">
+                <div class="stripe"></div>
+                <div class="box">
+                  <span>CVV</span>
+                  <div class="cvv-box"></div>
+                  <img src="../images/visa.png" alt="Bandeira do cartão">
+                </div>
+              </div>
+            </div>
+        
+            <form id="cardPaymentForm">
+              <div class="inputBox">
+                <label for="numeroCartaoCartao">Número do cartão</label>
+                <input type="text" maxlength="19" class="card-number-input" id="numeroCartaoCartao" autocomplete="cc-number"
+                  inputmode="numeric" required>
+              </div>
+        
+              <div class="inputBox">
+                <label for="nomeTitularCartao">Nome do titular</label>
+                <input type="text" class="card-holder-input" id="nomeTitularCartao" autocomplete="cc-name" required>
+              </div>
+        
+              <div class="flexbox">
+                <div class="inputBox">
+                  <label for="mesCartao">Expira mês</label>
+                  <select name="mesCartao" id="mesCartao" class="month-input" autocomplete="cc-exp-month" required>
+                    <option value="" selected disabled>Mês</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select>
+                </div>
+        
+                <div class="inputBox">
+                  <label for="anoCartao">Expira ano</label>
+                  <select name="anoCartao" id="anoCartao" class="year-input" autocomplete="cc-exp-year" required>
+                    <option value="" selected disabled>Ano</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                    <option value="2031">2031</option>
+                    <option value="2032">2032</option>
+                    <option value="2033">2033</option>
+                    <option value="2034">2034</option>
+                    <option value="2035">2035</option>
+                    <option value="2036">2036</option>
+                  </select>
+                </div>
+        
+                <div class="inputBox">
+                  <label for="codigoSegurancaCartao">CVV</label>
+                  <input type="password" maxlength="4" class="cvv-input" id="codigoSegurancaCartao" autocomplete="cc-csc"
+                    inputmode="numeric" required>
+                </div>
+              </div>
+        
+              <div class="form__cartaoCredit">
+                <small>Valor em R$</small>
+                <div class="form__cartaoCredit-imput">
+                  <input type="text" id="valorCartao" name="valorCartao" readonly required>
+                </div>
+              </div>
+        
+              <button type="submit" class="submit-btn">Pagamento</button>
+            </form>
+        
           </div>
-        </div>    
-        <div id="boletoForm" class="paymentDetails">
+        </div>
+        <form id="boletoForm" class="paymentDetails">
           <h2 class="form_subTitie">Boleto</h2>
-          <label for="cabranca" class="form__pagamento-label-cobranca">
-            <input type="checkbox" name="Endereço de cobrança igual ao do cadastro" id="cobranca">
-            <span class="form__pagamento-span">Endereço de cobrança igual ao de cadastro.</span>
-          </label> 
-          <label for="cantrato" class="form__pagamento-label-contrato">
-            <input type="checkbox" name="Eu aceito o contrato" id="contrato">
-            <span class="form__pagamento-span">Eu aceito o contrato.</span> 
-          </label> 
+        
+          <label for="cobrancaBoleto" class="form__pagamento-label-cobranca">
+            <input type="checkbox" name="cobrancaBoleto" id="cobrancaBoleto">
+            <span class="form__pagamento-span">
+              Endereço de cobrança igual ao do cadastro.
+            </span>
+          </label>
+        
+          <label for="contratoBoleto" class="form__pagamento-label-contrato">
+            <input type="checkbox" name="contratoBoleto" id="contratoBoleto" required>
+            <span class="form__pagamento-span">
+              Eu aceito o contrato.
+            </span>
+          </label>
+        
           <div class="form__pagamento-boleto">
             <div class="form__pagamento-boleto-boleto">
               <small>Valor em R$</small>
+        
               <div class="form__pagamento-boleto-imput">
-                <input type="text" id="valorBoleto" name="valorBoleto" required="required" value=""> 
-              </div>  
-              <small>CPF/CNPJ</small> 
-              <div class="form__pagamento-boleto-imput">
-                <input type="text" id="boleto" name="boleto" required="required" placeholder="999.999.999-99"> 
+                <input type="text" id="valorBoleto" name="valorBoleto" readonly required>
               </div>
-            </div>           
-          <div class="form__pagamento-button">
-            <button class="button" type="submit">GERAR BOLETO</button>    
-          </div>  
-        </div> 
+        
+              <small>CPF/CNPJ</small>
+        
+              <div class="form__pagamento-boleto-imput">
+                <input type="text" id="boleto" name="boleto" placeholder="999.999.999-99" inputmode="numeric" autocomplete="off"
+                  required>
+              </div>
+            </div>
+        
+            <div class="form__pagamento-button">
+              <button class="button" type="submit">
+                GERAR BOLETO
+              </button>
+            </div>
+          </div>
+        </form>
       <div>
-    </div>    
+    </div>
   </main>
   <footer class="footer">
     <section>
@@ -248,7 +325,7 @@
         </li>
         <li>
           <a
-            href="https://www.instagram.comorangefitness"
+            href="https://www.instagram.com/orangefitness"
             target="_blank"
             rel="noopener noreferrer"
           >
