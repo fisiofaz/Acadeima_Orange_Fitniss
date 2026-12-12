@@ -1,15 +1,28 @@
-// ---------- FUNÇÕES GERAIS -------------- //
-function togglePopup(input, label) {
-  // Mostrar popup de campo obrigatório
-  input.addEventListener("focus", () => {
-    label.classList.add("required-popup");
-  });
 
-  // Ocultar popup de campo obrigatório
-  input.addEventListener("blur", () => {
-    label.classList.remove("required-popup");
-  });
-}
+// ---------- ELEMENTOS DO FORMULÁRIO ---------- //
+
+const registerForm = document.getElementById("register-form");
+
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
+const senhaInput = document.getElementById("senha");
+const confirmaSenhaInput = document.getElementById("confirma-senha");
+
+const usernameHelper = document.getElementById("username-helper");
+const emailHelper = document.getElementById("email-helper");
+const senhaHelper = document.getElementById("senha-helper");
+const confirmaSenhaHelper = document.getElementById("confirma-senha-helper");
+
+// ---------- ESTADO DA VALIDAÇÃO ---------- //
+
+const inputsCorretos = {
+  username: false,
+  email: false,
+  senha: false,
+  confirmaSenha: false
+};
+
+// ---------- FUNÇÕES DE ESTILIZAÇÃO ---------- //
 
 function estilizarInputCorreto(input, helper) {
   helper.classList.remove("visible");
@@ -17,172 +30,177 @@ function estilizarInputCorreto(input, helper) {
   input.classList.add("correct");
 }
 
-function estilizarInputIncorreto(input, helper) {
+function estilizarInputIncorreto(input, helper, mensagem) {
+  helper.textContent = mensagem;
   helper.classList.add("visible");
   input.classList.add("error");
   input.classList.remove("correct");
 }
 
-// ---------- VALIDAÇÃO USERNAME ---------- //
-let usernameInput = document.getElementById("username");
-let usernameLabel = document.querySelector('label[for="username"]');
-let usernameHelper = document.getElementById("username-helper");
+// ---------- VALIDAÇÃO DO NOME ---------- //
 
-togglePopup(usernameInput, usernameLabel)
+function validarUsername() {
+  const valor = usernameInput.value.trim();
 
-// Validar valor do input
-usernameInput.addEventListener("change", (e)=> {
-  let valor = e.target.value
+  if (valor.length < 5) {
+    estilizarInputIncorreto(
+      usernameInput,
+      usernameHelper,
+      "Seu nome de usuário precisa ter pelo menos 5 caracteres."
+    );
 
-  if(valor.length < 5){
-    // Adicionar estilos dinâmicos se o valor tiver menos de 5 caracteres
-    usernameHelper.innerText = "Seu username precisa ter 5 ou mais caracteres";
-    estilizarInputIncorreto(usernameInput, usernameHelper)
-    inputsCorretos.username == false;
-  } else {
-    // Adicionar estilos dinâmicos se o valor estiver correto
-    estilizarInputCorreto(usernameInput, usernameHelper);
-    inputsCorretos.username == true;
+    inputsCorretos.username = false;
+    return false;
   }
-})
 
-// ---------- VALIDAÇÃO EMAIL ---------- //
-let emailInput = document.getElementById("email");
-let emailLabel = document.querySelector('label[for="email"]');
-let emailHelper = document.getElementById("email-helper");
-
-togglePopup(emailInput, emailLabel)
-
-// Validar valor do input
-emailInput.addEventListener("change", (e)=> {
-  let valor = e.target.value
-
-  if(valor.includes("@") && valor.includes(".com")){
-    // Adicionar estilos dinâmicos se o valor estiver correto
-    estilizarInputCorreto(emailInput, emailHelper);
-    inputsCorretos.email = true;
-  } else {
-    // Adicionar estilos dinâmicos se o valor tiver menos de 3 caracteres
-    emailHelper.innerText = "Precisa inserir um email válido";
-    estilizarInputIncorreto(emailInput, emailHelper);
-    inputsCorretos.email = false;
-  }
-})
-
-// ---------- VALIDAÇÃO  SENHA ---------- //
-let senhaInput = document.getElementById("senha");
-let senhaLabel = document.querySelector('label[for="senha"]');
-let senhaHelper = document.getElementById("senha-helper");
-
-togglePopup(senhaInput, senhaLabel)
-
-// Validar valor do input da senha
-
-senhaInput.addEventListener("blur", (e)=> {
-  e.preventDefault(); // Evita o envio do formulário por enquanto para validar primeiro
-  let valor = e.target.value
-  let valid =true
-    // Defina suas regras de validação aqui
-    if (valor.length < 8) {
-        senhaHelper.innerText = 'A senha deve ter pelo menos 8 caracteres.';
-        valid=false        
-    }
-    // Verifica se a senha contém pelo menos um número
-    else if (!/\d/.test(valor)) {
-      senhaHelper.innerText = 'A senha deve conter pelo menos um número.';
-      valid = false;
-    }
-    // Verifica se a senha contém pelo menos um caractere especial
-     else if (!/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]+/.test(valor)) {
-      senhaHelper.innerText = 'A senha deve conter pelo menos um caractere especial.';
-      valid = false;
-    }
-    if (valid) {
-      estilizarInputCorreto(senhaInput, senhaHelper);
-      inputsCorretos.senha = true;
-    } else {
-      estilizarInputIncorreto(senhaInput, senhaHelper);
-      inputsCorretos.senha = false;
-    }
-
-
-});
-
-// ---------- VALIDAÇÃO  CONFIRMAÇÃO DE SENHA ---------- //
-
-let confirmaSenhaInput = document.getElementById("confirma-senha");
-let confirmaSenhaLabel = document.querySelector('label[for="confirma-senha"]');
-let confirmaSenhaHelper = document.getElementById("confirma-senha-helper");
-
-togglePopup(confirmaSenhaInput, confirmaSenhaLabel)
-
-// Validar valor do input da confirmação da senha
-
-confirmaSenhaInput.addEventListener("blur", (e)=> {
-  let valorConfirmaSenha = e.target.value
-
-  if(valorConfirmaSenha == senhaInput.value){    
-    // Adicionar estilos dinâmicos se o valor estiver correto    
-    estilizarInputCorreto(confirmaSenhaInput, confirmaSenhaHelper);
-    inputsCorretos.confirmaSenha = true;
-  } else {      
-    // Adicionar estilos dinâmicos se as senha não são iguais
-    confirmaSenhaHelper.innerText = "As senhas precisam ser iguais.";
-    estilizarInputIncorreto(confirmaSenhaInput, confirmaSenhaHelper);
-    inputsCorretos.confirmaSenha = false;
-  }
-})
-
-// ---------- EITAR O ENVIO DO FORMULÁRIO---------- //
-
-let btnsubmit = document.querySelector('button[type="submit"]');
-let inputsCorretos = {
-  username: false,
-  email: false,
-  senha: false,
-  confirmaSenha: false
+  estilizarInputCorreto(usernameInput, usernameHelper);
+  inputsCorretos.username = true;
+  return true;
 }
 
-btnsubmit.addEventListener('click', (e) => {
-  // Verificando se os campos foram preenchidos corretamente
-  if(inputsCorretos.username == false || inputsCorretos.email == false || inputsCorretos.senha == false || inputsCorretos.confirmaSenha == false){
-    e.preventDefault()
-    alert('Os campos obrigatórios precisam ser preenchidos corretamente!')
-  } else {
-    // Salvar os dados validados no localStorage
-    localStorage.setItem('username', usernameInput.value);
-    localStorage.setItem('email', emailInput.value);
-    localStorage.setItem('senha', senhaInput.value);
-    
+// ---------- VALIDAÇÃO DO E-MAIL ---------- //
 
-    alert('Formulário enviado com sucesso!')
+function validarEmail() {
+  const valor = emailInput.value.trim();
+
+  const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+
+  if (!emailValido) {
+    estilizarInputIncorreto(
+      emailInput,
+      emailHelper,
+      "Digite um endereço de e-mail válido."
+    );
+
+    inputsCorretos.email = false;
+    return false;
   }
-})
 
-let senha = document.querySelector('.lnr-eye');
-senha.addEventListener('click', function() {
+  estilizarInputCorreto(emailInput, emailHelper);
+  inputsCorretos.email = true;
+  return true;
+}
 
-    let input = document.querySelector('#senha');
+// ---------- VALIDAÇÃO DA SENHA ---------- //
 
-    if(input.getAttribute('type') == 'password') {
-        input.setAttribute('type', 'text');
-    } else {
-        input.setAttribute('type', 'password');
-    }
+function validarSenha() {
+  const valor = senhaInput.value;
 
+  if (valor.length < 8) {
+    estilizarInputIncorreto(
+      senhaInput,
+      senhaHelper,
+      "A senha deve ter pelo menos 8 caracteres."
+    );
+
+    inputsCorretos.senha = false;
+    return false;
+  }
+
+  if (!/\d/.test(valor)) {
+    estilizarInputIncorreto(
+      senhaInput,
+      senhaHelper,
+      "A senha deve conter pelo menos um número."
+    );
+
+    inputsCorretos.senha = false;
+    return false;
+  }
+
+  if (!/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]+/.test(valor)) {
+    estilizarInputIncorreto(
+      senhaInput,
+      senhaHelper,
+      "A senha deve conter pelo menos um caractere especial."
+    );
+
+    inputsCorretos.senha = false;
+    return false;
+  }
+
+  estilizarInputCorreto(senhaInput, senhaHelper);
+  inputsCorretos.senha = true;
+
+  return true;
+}
+
+// ---------- CONFIRMAÇÃO DA SENHA ---------- //
+
+function validarConfirmaSenha() {
+  const valor = confirmaSenhaInput.value;
+
+  if (!valor || valor !== senhaInput.value) {
+    estilizarInputIncorreto(
+      confirmaSenhaInput,
+      confirmaSenhaHelper,
+      "As senhas precisam ser iguais."
+    );
+
+    inputsCorretos.confirmaSenha = false;
+    return false;
+  }
+
+  estilizarInputCorreto(confirmaSenhaInput, confirmaSenhaHelper);
+  inputsCorretos.confirmaSenha = true;
+
+  return true;
+}
+
+// ---------- EVENTOS DE VALIDAÇÃO ---------- //
+
+usernameInput.addEventListener("input", validarUsername);
+emailInput.addEventListener("input", validarEmail);
+senhaInput.addEventListener("input", () => {
+  validarSenha();
+
+  if (confirmaSenhaInput.value) {
+    validarConfirmaSenha();
+  }
 });
 
+confirmaSenhaInput.addEventListener("input", validarConfirmaSenha);
 
-let confirmaSenha = document.querySelector('.lnr-eye');
+// ---------- ENVIO DO CADASTRO ---------- //
 
-confirmaSenha.addEventListener('click', function() {
+registerForm.addEventListener("submit", (event) => {
+  event.preventDefault();
 
-    let input = document.querySelector('#confirma-senha');
+  const usernameValido = validarUsername();
+  const emailValido = validarEmail();
+  const senhaValida = validarSenha();
+  const confirmacaoValida = validarConfirmaSenha();
 
-    if(input.getAttribute('type') == 'password') {
-        input.setAttribute('type', 'text');
-    } else {
-        input.setAttribute('type', 'password');
-    }
+  if (
+    !usernameValido ||
+    !emailValido ||
+    !senhaValida ||
+    !confirmacaoValida
+  ) {
+    alert("Verifique os campos e corrija os dados informados.");
+    return;
+  }
 
+  window.location.href = "pagamento.html";
+});
+
+// ---------- MOSTRAR E OCULTAR SENHA ---------- //
+
+document.querySelectorAll(".password-toggle").forEach((button) => {
+  button.addEventListener("click", () => {
+    const inputId = button.getAttribute("aria-controls");
+    const input = document.getElementById(inputId);
+
+    if (!input) return;
+
+    const mostrarSenha = input.type === "password";
+
+    input.type = mostrarSenha ? "text" : "password";
+
+    button.setAttribute("aria-pressed", String(mostrarSenha));
+    button.setAttribute(
+      "aria-label",
+      mostrarSenha ? "Ocultar senha" : "Mostrar senha"
+    );
+  });
 });
