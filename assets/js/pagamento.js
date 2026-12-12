@@ -5,59 +5,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const paymentDetails = document.querySelectorAll('.paymentDetails');
 
-  const pixForm = document.getElementById('pixForm');
+  function configurarFormulario(formId, mensagem) {
+    const form = document.getElementById(formId);
 
-  pixForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (!pixForm.checkValidity()) {
-      pixForm.reportValidity();
+    if (!form) {
       return;
     }
 
-    alert('Dados do Pix validados com sucesso! Esta é apenas uma demonstração.');
-  });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
 
-  const boletoForm = document.getElementById('boletoForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
 
-  boletoForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+      alert(mensagem);
+    });
+  }
 
-    if (!boletoForm.checkValidity()) {
-      boletoForm.reportValidity();
-      return;
-    }
+  configurarFormulario(
+    'pixForm',
+    'Dados do Pix validados com sucesso! Esta é apenas uma demonstração.'
+  );
 
-    alert('Dados do boleto validados com sucesso! Esta é apenas uma demonstração.');
-  });
+  configurarFormulario(
+    'boletoForm',
+    'Dados do boleto validados com sucesso! Esta é apenas uma demonstração.'
+  );
 
-  const cardPaymentForm = document.getElementById('cardPaymentForm');
-
-  cardPaymentForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (!cardPaymentForm.checkValidity()) {
-      cardPaymentForm.reportValidity();
-      return;
-    }
-
-    alert('Dados do cartão validados com sucesso! Esta é apenas uma demonstração.');
-  });
+  configurarFormulario(
+    'cardPaymentForm',
+    'Dados do cartão validados com sucesso! Esta é apenas uma demonstração.'
+  );
 
   const totalArmazenado = localStorage.getItem('total') || '0';
 
-  const totalNumerico = Number(
-    totalArmazenado
-      .replace('R$', '')
-      .replace(/\./g, '')
-      .replace(',', '.')
-      .trim()
-  );
+const totalNumerico = Number(
+  totalArmazenado
+    .replace(/[^\d,.-]/g, '')
+    .replace(/\./g, '')
+    .replace(',', '.')
+);
 
-  const total = totalNumerico.toLocaleString('pt-BR', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+const total = Number.isFinite(totalNumerico)
+  ? totalNumerico.toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })
+  : '0,00';
 
   const paymentValues = {
     pix: document.getElementById('valorPix'),
@@ -84,7 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
       item.classList.remove('active');
     });
 
-    selectedMethod.closest('label').classList.add('active');
+    const selectedLabel = selectedMethod.closest('label');
+
+    if (selectedLabel) {
+      selectedLabel.classList.add('active');
+    }
 
     const selectedForm = document.getElementById(
       `${selectedMethod.value}Form`
