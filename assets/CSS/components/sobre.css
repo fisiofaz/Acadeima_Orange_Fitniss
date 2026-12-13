@@ -4,7 +4,7 @@
   overflow: hidden;
 }
 
-.herder .imgTerm {
+.herder .imgBlog {
   display: block;
   width: 100%;
   height: clamp(24rem, 40vw, 42rem);

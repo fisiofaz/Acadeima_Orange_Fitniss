@@ -1,30 +1,25 @@
 .imgTerm {
+  display: block;
+  width: 100%;
   max-width: 100%;
-  margin: 0;
+  height: clamp(24rem, 50vw, 46rem);
+  object-fit: unset;
+  margin: 0 auto;
 }
+
 .termo .ultimo {
   padding-bottom: 2rem;
 }
 
-@media (max-width: 768px) {
-  .imgTerm {
-    height: auto;
-    margin: 0;
-  }
-}
-
-/* Media query for 375px screens */
 @media (max-width: 375px) {
+  .herder .imgTerm {
+    max-width: 100%;
+    height: auto;
+  }
   .termo .ultimo {
     padding-bottom: 1.6rem;
   }
-  .imgTerm {
-    height: auto;
-    margin: 0;
-  }
 }
-
-
 
 
 
