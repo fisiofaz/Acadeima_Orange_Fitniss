@@ -28,7 +28,11 @@
 }
 
 .blogPost {
+  display: flex;
+  flex-direction: column;
   padding: 3rem 3rem 0rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .blogPost h2 {
