@@ -37,7 +37,6 @@
   color: var(--color-geral);
   border: 2px solid var(--color-geral);
   border-radius: 1rem;  
-  color: var(--color-geral);
   padding: 2rem;  
   cursor: pointer;
 }  
@@ -64,7 +63,6 @@
     background: url(../../images/pix_icon_198027.png) no-repeat;
     height: 5.6rem;
     width: 5.6rem;
-    padding-bottom: -1rem;
     cursor: pointer;
   }
 
@@ -86,7 +84,7 @@
 .form__pagamento { 
   display: flex;
   width: 80%;
-  margin-left: 3rem;
+  margin: 0 auto;
   justify-content: start;
   align-items: flex-start;
 }
@@ -124,7 +122,8 @@ align-items: flex-start;
   text-align: left
 }
 
-.form__pagamento-chavePix, .form__pagamento-boleto, .form__pagamento-cartao {
+.form__pagamento-chavePix,
+.form__pagamento-boleto {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -132,10 +131,12 @@ align-items: flex-start;
   gap: 2rem;
 }
 
-  .form__pagamento-cartao {
-    display: flex; 
-    flex-direction: column;
-  }
+.form__pagamento-cartao {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 2rem;
+}
 
 .form__pagamento-chavePix-chavePix, .form__pagamento-boleto-boleto, .form__pagamento-cartao-cartao {
   display: flex;
@@ -151,7 +152,7 @@ align-items: flex-start;
   font-weight: 700;
   color: var(--color-icon);
   padding-top: 1rem;
-  flex: 1 1 1;
+  flex: 0 1 auto;
 }
 
 .form__pagamento-chavePix-imput, .form__pagamento-boleto-imput, .form__pagamento-cartao-imput {
@@ -162,9 +163,30 @@ align-items: flex-start;
   background: #fff;
   border-radius: 1rem;
   width: 100%;
-  flex: 1 1 1;
+  flex: 1 1 auto;
 }
-#chavePix, #boleto, #codigoSeguranca, #numeroCartao, #nomeTitular, #validadeCartao, #cartao {
+
+.form__pagamento-chavePix-imput input,
+.form__pagamento-boleto-imput input,
+.form__cartaoCredit-imput input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--color-icon);
+  padding: 1rem;
+}
+
+#chavePix,
+#boleto,
+#codigoSegurancaCartao,
+#numeroCartaoCartao,
+#nomeTitularCartao,
+#mesCartao,
+#anoCartao {
   font-size: 1.5rem;
   cursor: text;
   text-align: center;
@@ -204,3 +226,52 @@ align-items: flex-start;
   padding-bottom: 1rem;
 }
 
+@media (max-width: 768px) {
+  .pagamento__icon {
+    padding: 2rem 1.5rem;
+  }
+
+  .pagamento__form {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .pagamento__icon-pix,
+  .pagamento__icon-cartao,
+  .pagamento__icon-boleto {
+    flex: 1 1 15rem;
+  }
+
+  .form__pagamento {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .paymentDetails {
+    padding: 0 1.5rem;
+  }
+
+  .form__pagamento-chavePix,
+  .form__pagamento-boleto {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagamento .pagamento__title-title {
+    font-size: 2.4rem;
+    text-align: center;
+  }
+
+  .pagamento__icon-paragrafo {
+    font-size: 1.8rem;
+  }
+
+  .form_subTitie {
+    font-size: 2rem;
+  }
+
+  .form__pagamento-span {
+    font-size: 1.6rem;
+  }
+}

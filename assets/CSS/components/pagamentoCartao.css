@@ -1,7 +1,6 @@
-*{
+.containerCard,
+.containerCard * {
     box-sizing: border-box;
-    outline: none; border: none;
-    
 }
 
 .containerCard{
@@ -19,7 +18,7 @@
     border-radius: .5rem;
     box-shadow: 0 1rem 1.5rem rgba(0,0,0,.1);
     padding: 2rem;
-    width: 60rem;
+    width: min(60rem, 100%);
     padding-top: 16rem;
 }
 
@@ -31,6 +30,8 @@
     display: block;
     color:#999;
     padding-bottom: .5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
 }
 
 .containerCard form .inputBox input,
@@ -40,6 +41,14 @@
     border-radius: 1rem;
     border:1px solid rgba(0,0,0,.3);
     color:#444;
+}
+
+.containerCard form .inputBox label {
+    display: block;
+    color: #444;
+    padding-bottom: .8rem;
+    font-size: 1.6rem;
+    font-weight: 700;
 }
 
 .containerCard form .flexbox{
@@ -72,11 +81,11 @@
     margin-bottom: -15rem;
     position: relative;
     height: 25rem;
-    width: 40rem;
+    width: min(40rem, 100%);
 }
 
 .containerCard .card-container .front{
-  position: absolute;
+    position: absolute;
     height: 100%;
     width: 100%;
     top: 0; left: 0;
@@ -119,7 +128,7 @@
 }
 
 .containerCard .card-container .back{
-  position: absolute;
+    position: absolute;
     top:0; left: 0;
     height: 100%;
     width: 100%;
@@ -162,4 +171,47 @@
 .containerCard .card-container .back .box img {
     margin-top: 30px;
     height: 30px;
+}
+
+@media (max-width: 600px) {
+    .containerCard {
+        padding: 0 1.5rem 4rem;
+    }
+
+    .containerCard .card-container {
+        height: 22rem;
+    }
+
+    .containerCard form {
+        padding: 14rem 1.5rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .containerCard .card-container .front {
+        padding: 1.5rem;
+    }
+
+    .containerCard .card-container .front .card-number-box {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .containerCard .card-container {
+        height: 19rem;
+    }
+
+    .containerCard .card-container .front .image img {
+        height: 4rem;
+    }
+
+    .containerCard .card-container .front .card-number-box {
+        font-size: 1.5rem;
+        padding: 2rem 0;
+    }
+
+    .containerCard form {
+        padding-top: 12rem;
+    }
 }
