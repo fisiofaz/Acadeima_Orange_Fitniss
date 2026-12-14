@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: orange_fitness_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: orange_user
+      POSTGRES_PASSWORD: orange_dev_password
+      POSTGRES_DB: orange_fitness
+    ports:
+      - "5434:5432"
+    volumes:
+      - orange_fitness_data:/var/lib/postgresql/data
+
+volumes:
+  orange_fitness_data:

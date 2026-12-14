@@ -1,9 +1,9 @@
 CREATE TABLE cadastro (
   id SERIAL PRIMARY KEY,
-  username VARCHAR(16) NOT NULL UNIQUE,
-  email VARCHAR(50) NOT NULL,
-  senha VARCHAR(24) NOT NULL,
-  confirma_senha VARCHAR(24) NOT NULL
+  username VARCHAR(50) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  senha VARCHAR(255) NOT NULL,
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Tabela de compra (Compra)
