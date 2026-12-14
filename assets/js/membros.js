@@ -1,27 +1,58 @@
 function addNewClass() {
-  const className = document.getElementById('class-name').value;
+  const className = document.getElementById('class-name').value.trim();
   const classTime = document.getElementById('class-time').value;
   const dateStart = document.getElementById('date-start').value;
 
-  if (className && classTime && dateStart) {
+  if (className.trim() && classTime && dateStart) {
+    const selectedDate = new Date(`${dateStart}T00:00:00`);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate < today) {
+      alert('Não é possível agendar aulas em datas anteriores a hoje.');
+      return;
+    }
     const schedule = document.getElementById('schedule');
     
-    // Criar uma string única para representar data e hora do agendamento
+    // Preparar os formatos de data e horário do agendamento
+    const [year, month, day] = dateStart.split('-');
+    const formattedDate = `${day}/${month}/${year}`;
     const uniqueDateTime = `${dateStart} ${classTime}`;
+    const displayDateTime = `${formattedDate} às ${classTime}`;
 
     // Verificar se já existe um agendamento para a mesma data e hora
     if (!isDuplicateAppointment(uniqueDateTime)) {
       // Div para aula agendada
       const scheduledDiv = document.createElement('div');
       scheduledDiv.classList.add('schedule-scheduled');
+      scheduledDiv.dataset.datetime = uniqueDateTime;
 
-      scheduledDiv.innerHTML = `
-        <h2>${className}</h2>
-        <p><strong>Data e Horário:</strong> ${uniqueDateTime}</p>
-        <button class="button" onclick="cancelClass(this)">Cancelar</button>`;
+      const title = document.createElement('h2');
+      title.textContent = className;
+      scheduledDiv.appendChild(title);
+
+      const dateParagraph = document.createElement('p');
+
+      const dateLabel = document.createElement('strong');
+      dateLabel.textContent = 'Data e Horário:';
+
+      dateParagraph.appendChild(dateLabel);
+      dateParagraph.append(` ${displayDateTime}`);
+
+      scheduledDiv.appendChild(dateParagraph);
+
+      const cancelButton = document.createElement('button');
+      cancelButton.classList.add('button');
+      cancelButton.textContent = 'Cancelar';
+      cancelButton.addEventListener('click', function () {
+        cancelClass(this);
+      });
+
+      scheduledDiv.appendChild(cancelButton);
 
       // Adicionar a div com aula agendada à div "schedule"
       schedule.appendChild(scheduledDiv);
+      document.getElementById('no-class-message').style.display = 'none';
     } else {
       alert('Já existe um agendamento para esse horário.');
     }
@@ -33,32 +64,33 @@ function addNewClass() {
 function isDuplicateAppointment(uniqueDateTime) {
   const scheduledDivs = document.querySelectorAll('.schedule-scheduled');
 
-  for (const div of scheduledDivs) {
-    const scheduledDateTime = div.querySelector('p').innerText.split(': ')[1];
-
-    if (scheduledDateTime === uniqueDateTime) {
-      return true;
-    }
-  } 
-  return false;
+  return Array.from(scheduledDivs).some(div =>
+    div.dataset.datetime === uniqueDateTime
+  );
 }
 
 function cancelClass(element) {
-  const classItem = element.parentNode; // Para remover a div pai do botão
+  const classItem = element.closest('.schedule-scheduled');
+  if (!classItem) {
+    return;
+  }
+
   classItem.remove();
-}
 
-function closeSchedule() {
   const schedule = document.getElementById('schedule');
-  schedule.innerHTML = ''; // Remove todo o conteúdo dentro da div 'schedule'
+  const scheduledClasses = schedule.querySelectorAll('.schedule-scheduled');
+  const noClassMessage = document.getElementById('no-class-message');
+
+  noClassMessage.style.display = scheduledClasses.length === 0 ? 'block' : 'none';
 }
 
-window.onload = function() {
+
+document.addEventListener('DOMContentLoaded', function () {
   const today = new Date();
   const dd = String(today.getDate()).padStart(2, '0');
   const mm = String(today.getMonth() + 1).padStart(2, '0'); // Mês começa do zero
   const yyyy = today.getFullYear();
 
-  const minDate = dd + '-' + mm + '-' + yyyy;
+  const minDate = `${yyyy}-${mm}-${dd}`;
   document.getElementById('date-start').min = minDate;
-};
+});

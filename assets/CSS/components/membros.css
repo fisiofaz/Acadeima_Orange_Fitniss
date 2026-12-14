@@ -1,13 +1,39 @@
 
 .scheduling {
-  background-color: var(--color-text);
+  background-color: var(--color-primary);
   width: 100%;
   text-align: center;
 }
+
+.scheduling>div:first-child {
+  position: relative;
+  width: 100%;
+  height: 35rem;
+  overflow: hidden;
+}
+
+.scheduling .imgTraining {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .schedule-title {
-  font-size: 4rem;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  margin: 0;
+  color: white;
+  font-size: 3.5rem;
   font-weight: 700;
-  margin-bottom: 3rem;
+  text-align: center;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+  z-index: 1;
 }
 
 .schedule-paragraph {
@@ -16,6 +42,7 @@
   line-height: 1.8;
   display: inline-block;
   vertical-align: top;
+  color: var(--color-text-light);
 }
 
 /* Schedule */
@@ -54,13 +81,12 @@
  }
 
  .schedule-item__form label {
-  display: block;
-  margin-bottom: 1rem; 
-  font-weight: bold;
-  margin: 2rem;
-  border-radius: 50%;
-}
-
+   display: block;
+   margin: 1.5rem 0 0.8rem;
+   font-size: 1.8rem;
+   font-weight: 700;
+   color: white;
+ }
  
  .schedule-item__form input, .schedule-item__form select {
   width: 100%;
@@ -73,29 +99,98 @@
   border-radius: 5rem;
  }
 
+ .schedule-item__form .button {
+   display: inline-block;
+   min-width: 18rem;
+   padding: 1.2rem 3rem;
+   margin-top: 2rem;
+   border: none;
+   border-radius: 3rem;
+   background-color: var(--color-secondary);
+   color: white;
+   font-size: 1.8rem;
+   font-weight: 700;
+   cursor: pointer;
+   transition: transform 0.3s ease, filter 0.3s ease;
+ }
+
+ .schedule-item__form .button:hover {
+   transform: translateY(-2px);
+   filter: brightness(0.9);
+ }
+
  /* Estilizando o contêiner das aulas */
 .schedule {
   display: flex;
-  justify-content: space-around;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
   width: 100%;
-  border: 1px solid #ccc;
+  padding: 2rem;
   background-color: var(--color-primary);
+}
+
+.no-class-message {
+  font-size: 2rem;
+  color: var(--color-text-light);
+  text-align: center;
+  margin-top: 2rem;
 }
 
 /* Estilizando cada item de aula na lista */
 .schedule .schedule-scheduled {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #ddd;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 32rem;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 1rem;
+  background-color: white;
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.15);
 }
+
 .schedule .schedule-scheduled h2 {
-  font-size: 2rem;  
-  font-weight: 700; 
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
 }
+
+.schedule .schedule-scheduled p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #333;
+  text-align: center;
+}
+
+.schedule .schedule-scheduled p strong {
+  color: var(--color-primary);
+}
+
 .schedule .schedule-scheduled span {
   font-size: 1.8rem;
   color: var(--color-p);
   padding-top: 1rem;
+}
+
+.schedule .schedule-scheduled .button {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 2rem;
+  background-color: var(--color-secondary);
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.schedule .schedule-scheduled .button:hover {
+  filter: brightness(0.9);
 }
  
 @media (max-width: 768px) {
@@ -110,21 +205,25 @@
     font-size: 3rem;
   }
 
-  .schedule-paragrafo {
-    font-size: 1.5rem;
-  }  
+  .schedule-paragraph {
+    font-size: 2rem;
+  }
 }
 
 @media (max-width: 375px) {
   .schedule-title {
-    font-size: 2rem;
+    font-size: 2.3rem;
   }
   
-  .schedule-paragrafo {
-    font-size: 1.2rem;
+  .schedule-paragraph {
+    font-size: 1.8rem;
   }
 
   .schedule {
     flex-direction: column;
    }
+
+    .no-class-message {
+      font-size: 1.5rem;
+    }
 }

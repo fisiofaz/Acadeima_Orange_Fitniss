@@ -63,6 +63,34 @@
   width: 100%;
 }
 
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-p);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.password-toggle span {
+  font-size: 1.8rem;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
 .form__input {
   width: 100%;
   height: 4.5rem;
@@ -311,7 +339,7 @@ input.correct {
 
 /* ---------- Responsividade: tablets ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .main {
     width: 96%;
     min-height: 65rem;
@@ -346,7 +374,7 @@ input.correct {
 
 /* ---------- Responsividade: celulares ---------- */
 
-@media (max-width: 600px) {
+@media (max-width: 375px) {
   .main {
     width: 100%;
     min-height: 65rem;
@@ -374,8 +402,19 @@ input.correct {
   .form__input {
     height: 4rem;
     font-size: 1.2rem;
-    padding-left: 2.8rem;
+    padding-left: 2.5rem;
+    padding-right: 3.5rem;
   }
+
+    .userName,
+    .userEmail,
+    .userPassword {
+      background-position: 0.1rem center;
+    }
+
+    .password-toggle {
+      right: 0.5rem;
+    }
 
   .title {
     font-size: 1.8rem;
