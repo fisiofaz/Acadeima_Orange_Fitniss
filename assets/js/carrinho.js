@@ -92,7 +92,10 @@ function updateCart() {
   cartElement.innerHTML = "";
   cartItems.forEach(item => {
     const listItem = document.createElement("li");
-    listItem.textContent = `${item.name}: R$${item.price}/mês`;
+    listItem.innerHTML = `
+      <span>${item.name}</span>
+      <strong>R$ ${item.price.toFixed(2).replace(".", ",")}/mês</strong>
+    `;
     cartElement.appendChild(listItem);
   });
 
