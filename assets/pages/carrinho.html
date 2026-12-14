@@ -1,50 +1,91 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-Br">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="description"
+      content="Confira as respostas às dúvidas mais frequentes sobre a Orange Fitness, nossos planos e programas de treinamento." />
+    <meta name="theme-color" content="#E7510B" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
     <link rel="stylesheet" href="../css/style.css">
     <link rel="shortcut icon" href="../images/3734orangelogo4.ico" type="image/x-icon">
+    
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
-     <title>Carrinho de Compras</title>
+    <title>Carrinho de Compras | Orange Fitness</title>
   </head>
   <body>
-    <nav>
-      <div class= "overlay" id="myNav">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>    
-        <div class="linkPrimarary">
-        <a href="tel:0800 6060 415" class="linkPrimarary-tel">TELEVENDAS 0800 6060 415</a>
-        <a href="./blog.html"  rel="noopener noreferrer">Blog</a>
-        <a href="./depoimentos.html"  rel="noopener noreferrer">Depoimentos</a>
-        <a href="./contato.html"  rel="noopener noreferrer">Contato</a>
-        </div>      
-        <div class="linkSecundary">    
-          <div class="logo">
-            <a href="../../index.html" rel="noopener noreferrer">
-              <img src="../images/orangelogozero.png" alt="logo tipo da orange academia">
-            </a>     
-          </div>       
-          
-        <div class="linkSecundary-button">
-          <div class="linkSecundary-button-img">
-            <img src="../images/entrar-avatar.png" alt="login-user-name">
-          </div>                
-          <div class="linkSecundary-button-menu">
-            <h3>Bem-vindo</h3>
-            <div class="linkSecundary-button-login">
-              <a href="./loginMembros.html" title="Entre">Entre</a> ou <a href="./loginMembros.html" title="Cadastre-se">Cadastre-se</a>
-            </div>   
-          </div>            
-        </div>  
-        </div>      
-        <div class="menuLinks overlay-content">               
-          <a href="./termos.html">Termo de Uso</a></li>
-          <a href="./galeria.html">Galeria</a></li>
+    <nav class="site-header">
+      <div class="header-top">
+        <a href="tel:08006060415">TELEVENDAS 0800 6060 415</a>
+        <a href="./blog.html">Blog</a>
+        <a href="./depoimentos.html">Depoimentos</a>
+        <a href="./contato.html">Contato</a>
+      </div>
+    
+      <div class="header-main">
+        <div class="header-logo">
+          <a href="../../index.html">
+            <img src="../images/orangelogozero.png" alt="Orange Fitness">
+          </a>
+        </div>
+    
+        <div class="header-search search-box">
+          <input type="search" class="search-text" placeholder="Pesquisar..." aria-label="Pesquisar">
+          <div class="list" aria-live="polite"></div>
+          <div class="icon" role="button" tabindex="0" aria-label="Pesquisar">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+        </div>
+    
+        <div class="header-actions">
+          <div class="header-user">
+            <img src="../images/entrar-avatar.png" alt="">
+            <div class="header-user-info">
+              <h3>Bem-vindo</h3>
+              <div class="header-user-links">
+                <a href="./loginMembros.html">Entre</a>
+                <span>ou</span>
+                <a href="./loginMembros.html">Cadastre-se</a>
+              </div>
+            </div>
+          </div>
+    
+          <a href="./carrinho.html" class="header-cart" aria-label="Abrir carrinho de compras">
+            <img src="../images/carrinho-de-compra.png" alt="">
+          </a>
+        </div>
+      </div>
+    
+      <div class="header-navigation" id="headerNavigation">
+        <button class="closebtn" type="button" aria-label="Fechar menu">&times;</button>
+    
+        <div class="header-mobile-top">
+          <a href="tel:08006060415">TELEVENDAS 0800 6060 415</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./depoimentos.html">Depoimentos</a>
+          <a href="./contato.html">Contato</a>
+        </div>
+    
+        <div class="header-mobile-actions">
+          <a href="./loginMembros.html">Entre ou Cadastre-se</a>
+        </div>
+    
+        <div class="header-mobile-links">
+          <a href="./carrinho.html">Produtos</a>
+          <a href="./sobre.html">Quem Somos</a>
+          <a href="./galeria.html">Galeria</a>
           <a href="./programas.html">Programas de Treinamento</a>
         </div>
       </div>
-      <button class="nav-button" onclick="openNav()" title="botão de menu">
+    
+      <button class="nav-button" type="button" aria-label="Abrir menu" aria-controls="headerNavigation"
+        aria-expanded="false">
         <i class="fa-solid fa-bars fa-2x"></i>
       </button>
     </nav>
@@ -53,13 +94,11 @@
         <div class="plans">
           <h1 class="plans__title">Escolha o plano mais vantajoso para você</h1>
           <div class="plan-card__list">          
-          <div class="plan-card-a plan-card-a__black plan-list-a__selected" >
+          <div class="plan-card-a plan-card-a__black" >
             <span class="plan-card-a__best">O mais vantajoso</span>
             <ul class="plan-card-a__row">
-              <li class="plan-card-a__col plan-card-a__col--inline">
-                <span class="plan-card-a__checkbox">
-                   <input type="checkbox" data-addon-name="Plano Básico Black" data-addon-price="50" onclick="toggleCheckbox(this)">
-                </span>
+              <li class="plan-card-a__col plan-card-a__col--inline">                
+                <input type="radio" name="plano" data-addon-name="Plano Básico Black" data-addon-price="50" onclick="toggleCheckbox(this)">
                 <h3 class="plan-card-a__plan-name">Plano Básico Black</h3>
               </li>
               <li class="plan-card-a__col plan-card-a__col--desktop">
@@ -78,12 +117,10 @@
               <p class="plan-card-a__description">Plano de acesso básico à academia</p>
             </div>              
           </div> 
-          <div class="plan-card-a plan-list-a__selected" >
+          <div class="plan-card-a" >
             <ul class="plan-card-a__row">
               <li class="plan-card-a__col plan-card-a__col--inline">
-                <span class="plan-card-a__checkbox">
-                  <input type="checkbox" data-addon-name="Plano Premium" data-addon-price="80" onclick="toggleCheckbox(this)">
-                </span>
+                <input type="radio" name="plano" data-addon-name="Plano Premium" data-addon-price="80" onclick="toggleCheckbox(this)">
                 <h3 class="plan-card-a__plan-name">Plano Premium</h3>
               </li>
               <li class="plan-card-a__col plan-card-a__col--desktop">
@@ -102,12 +139,10 @@
               <p class="plan-card-a__description">Plano de acesso a duas modalidade de treinamento</p>
             </div>              
           </div>           
-          <div class="plan-card-a plan-list-a__selected" >
+          <div class="plan-card-a" >
             <ul class="plan-card-a__row">
               <li class="plan-card-a__col plan-card-a__col--inline">
-                <span class="plan-card-a__checkbox">
-                  <input type="checkbox" data-addon-name="Plano VIP" data-addon-price="120" onclick="toggleCheckbox(this)">
-                </span>
+                <input type="radio" name="plano" data-addon-name="Plano VIP" data-addon-price="120" onclick="toggleCheckbox(this)">
                 <h3 class="plan-card-a__plan-name">Plano VIP</h3>
               </li>
               <li class="plan-card-a__col plan-card-a__col--desktop">
@@ -203,22 +238,20 @@
         <div class="sidebar">
           <div class="sidebar__sumary">
             <h3 class="sidebar__sub"> Detalhe da compra</h3>
-            <button class="button">
-              <a href="../pages/loginMembros.html" rel="noopener noreferrer">Cadastro</a>
-            </button>
+            <a class="button" href="./loginMembros.html">Cadastro</a>
           </div>
           <div class="plan-card">
             <div class="plan-card-b">
               <h2 class = "plan-card-b__title">Carrinho de Compras</h2>
               <ul id="cart" class="list-group"></ul>
               <p>Total: <span id="total">R$0</span></p>
-              <button class="button botao-finalizar">
-                <a href="../pages/pagamento.html">Finalizar</a>                  
-              </button>
+              <a class="button botao-finalizar" href="./pagamento.html">
+                Finalizar
+              </a>
             </div>
-          </div>   
+          </div>
         </div>
-      </div>      
+      </div>
     </main>
     <footer class="footer">
       <section>
@@ -250,7 +283,7 @@
           </li>
           <li>
             <a
-              href="https://www.instagram.comorangefitness"
+              href="https://www.instagram.com/orangefitness"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -341,6 +374,8 @@
   </section>       
     </footer>
     <script src="../js/header.js"></script>
+    <script src="../js/busca.js"></script>
+    <script src="../js/home.js"></script>
     <script src="../js/carrinho.js"></script>
     <script src="../js/pagamento.js"></script>
   </body>

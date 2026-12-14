@@ -1,47 +1,79 @@
 const cartItems = [];
 let total = 0;
 
-function addToCart(itemName, price) {
-  cartItems.push({ name: itemName, price: price });
-  total += price;
-  updateCart();
-}
-
 function addToCartAddon(addonName, price) {
-  const existingItemIndex = cartItems.findIndex(item => item.name === addonName && item.price === price);
+  const existingItem = cartItems.some(item =>
+    item.name === addonName && item.type === "adicional"
+  );
 
-  if (existingItemIndex === -1) {
-    cartItems.push({ name: addonName, price: price });
+  if (!existingItem) {
+    cartItems.push({
+      name: addonName,
+      price: price,
+      type: "adicional"
+    });
+
     total += price;
   }
-  updateCart();
-}
 
-function removeItemFromCart(itemName, price) {
-  const index = cartItems.findIndex(item => item.name === itemName && item.price === price);
-  if (index !== -1) {
-    cartItems.splice(index, 1);
-    total -= price;
-    updateCart();
-  }
+  updateCart();
 }
 
 function removeAddonFromCart(addonName, price) {
-  const index = cartItems.findIndex(item => item.name === addonName && item.price === price);
+  const index = cartItems.findIndex(item =>
+    item.name === addonName &&
+    Number(item.price) === Number(price) &&
+    item.type === "adicional"
+  );
+
   if (index !== -1) {
     cartItems.splice(index, 1);
-    total -= price;
+
+    total = cartItems.reduce(
+      (soma, item) => soma + Number(item.price),
+      0
+    );
 
     updateCart();
   }
 }
 
 function toggleCheckbox(checkbox) {
-  const isChecked = checkbox.checked;
   const addonName = checkbox.dataset.addonName;
-  const addonPrice = parseFloat(checkbox.dataset.addonPrice);
+  const addonPrice = Number(checkbox.dataset.addonPrice);
 
-  if (isChecked) {
+  if (checkbox.name === "plano") {
+    // Remove todos os planos anteriores do carrinho.
+    const planosAnteriores = cartItems.filter(item =>
+      item.type === "plano" ||
+      item.name.startsWith("Plano ")
+    );
+
+    planosAnteriores.forEach(plano => {
+      const index = cartItems.indexOf(plano);
+
+      if (index !== -1) {
+        cartItems.splice(index, 1);
+        total -= Number(plano.price);
+      }
+    });
+
+    // Adiciona o plano selecionado.
+    if (checkbox.checked) {
+      cartItems.push({
+        name: addonName,
+        price: addonPrice,
+        type: "plano"
+      });
+
+      total += addonPrice;
+    }
+
+    updateCart();
+    return;
+  }
+
+  if (checkbox.checked) {
     addToCartAddon(addonName, addonPrice);
   } else {
     removeAddonFromCart(addonName, addonPrice);
@@ -53,6 +85,10 @@ function updateCart() {
   const cartElement = document.getElementById("cart");
   const totalElement = document.getElementById("total");
 
+  if (!cartElement || !totalElement) {
+    return;
+  }
+
   cartElement.innerHTML = "";
   cartItems.forEach(item => {
     const listItem = document.createElement("li");
@@ -60,87 +96,104 @@ function updateCart() {
     cartElement.appendChild(listItem);
   });
 
-   totalElement.textContent = `R$${total},00`;
+  totalElement.textContent = total.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+  salvarCarrinhoNoLocalStorage();
 }
-
-// Selecionar todos os elementos com a classe 'addon-checkbox' e adicionar o evento de clique
-const checkboxes = document.querySelectorAll('.addon-checkbox');
-checkboxes.forEach(checkbox => {
-  checkbox.addEventListener('click', (event) => {
-    toggleCheckbox(checkbox);
-  });
-});
-
-// Adicionar evento de clique aos botões de adicionar ao carrinho
-const addToCartButtons = document.querySelectorAll('.button');
-addToCartButtons.forEach(button => {
-  button.addEventListener('click', (event) => {
-    const planName = button.parentElement.querySelector('.plan-card-a__plan-name').textContent;
-    const price = parseFloat(button.parentElement.querySelector('.plan-card-a__info-preco').textContent.replace('R$', ''));
-
-    addToCart(planName, price);
-  });
-});
 
 // Função para salvar os dados do carrinho no localStorage
 function salvarCarrinhoNoLocalStorage() {
   localStorage.setItem('itensCarrinho', JSON.stringify(cartItems));
-  localStorage.setItem('total',`R$ ${total},00`);
+  localStorage.setItem('total', String(total));
 }
 
 // Função para carregar os dados do carrinho do localStorage
 function carregarCarrinhoDoLocalStorage() {
-  const itensCarrinhoArmazenados = JSON.parse(localStorage.getItem('itensCarrinho'));
-  const totalArmazenado = localStorage.getItem('total');
+  try {
+    const itensCarrinhoArmazenados = JSON.parse(
+      localStorage.getItem('itensCarrinho') || '[]'
+    );
 
-  if (itensCarrinhoArmazenados && totalArmazenado) {
+    if (!Array.isArray(itensCarrinhoArmazenados)) {
+      throw new Error('Dados do carrinho inválidos.');
+    }
+
     cartItems.length = 0;
-    Array.prototype.push.apply(cartItems, itensCarrinhoArmazenados);
-    total = totalArmazenado;
+
+    itensCarrinhoArmazenados.forEach(item => {
+      if (
+        item &&
+        typeof item.name === 'string' &&
+        item.name.trim() !== '' &&
+        item.price !== null &&
+        item.price !== '' &&
+        Number.isFinite(Number(item.price)) &&
+        Number(item.price) >= 0
+      ) {
+        cartItems.push({
+          ...item,
+          price: Number(item.price)
+        });
+      }
+    });
+
+    total = cartItems.reduce(
+      (soma, item) => soma + item.price,
+      0
+    );
+
+    total = Number(total.toFixed(2));
+
+    const campos = document.querySelectorAll(
+      'input[data-addon-name]'
+    );
+
+    campos.forEach(campo => {
+      campo.checked = cartItems.some(item =>
+        item.name === campo.dataset.addonName
+      );
+    });
+
+    updateCart();
+
+  } catch (error) {
+    console.error('Erro ao carregar o carrinho:', error);
+
+    cartItems.length = 0;
+    total = 0;
+
+    localStorage.removeItem('itensCarrinho');
+    localStorage.removeItem('total');
+
     updateCart();
   }
 }
 
+
 // Event listener para finalizar a compra
 document.addEventListener('DOMContentLoaded', function () {
+  carregarCarrinhoDoLocalStorage();
+
   const botaoFinalizar = document.querySelector('.botao-finalizar');
 
   if (botaoFinalizar) {
-    botaoFinalizar.addEventListener('click', () => {
-      // Chame a função para salvar os dados do carrinho no localStorage
-      salvarCarrinhoNoLocalStorage();
-      alert('Compra finalizada! Dados do carrinho salvos.');
+    botaoFinalizar.addEventListener('click', function (event) {
+      event.preventDefault();
 
-      // Redirecione para a página de pagamento
-      window.location.href = '../pages/pagamento.html';
-
-      // Adicione o código para exibir o valor no campo correspondente
-      const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked');
-
-      if (selectedPayment) {
-        const valorTotal = document.getElementById('total').textContent;
-        switch (selectedPayment.value) {
-          case 'pix':
-            document.getElementById('valorPix').value = valorTotal;
-            break;
-          case 'cartao':
-            document.getElementById('valorCartao').value = valorTotal;
-            break;
-          case 'boleto':
-            document.getElementById('valorBoleto').value = valorTotal;
-            break;
-          default:
-            console.log('Método de pagamento não reconhecido');
-        }
-      } else {
-        console.log('Nenhum método de pagamento selecionado');
+      if (cartItems.length === 0) {
+        alert('Selecione um plano ou adicional antes de finalizar.');
+        return;
       }
+
+      salvarCarrinhoNoLocalStorage();
+
+      window.location.href = botaoFinalizar.href;
     });
-  } else {
-    console.error('Botão de finalizar não encontrado.');
   }
 });
-
 
 
 
