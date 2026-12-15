@@ -3,16 +3,45 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const pool = require("../config/database");
 const authMiddleware = require("../middleware/authMiddleware");
+const { rateLimit } = require("express-rate-limit");
 
 const router = express.Router();
 
+// Limitar tentativas de autenticação
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    mensagem: "Muitas tentativas. Aguarde 15 minutos e tente novamente."
+  }
+});
+
 // Cadastro de usuário
-router.post("/register", async (req, res) => {
+router.post("/register", authLimiter, async (req, res) => {
   try {
     const { username, email, senha, confirmaSenha } = req.body;
 
+    // Validar os tipos dos campos recebidos
+    if (
+      typeof username !== "string" ||
+      typeof email !== "string" ||
+      typeof senha !== "string" ||
+      typeof confirmaSenha !== "string"
+    ) {
+      return res.status(400).json({
+        mensagem: "Informe os dados corretamente."
+      });
+    }
+
     // Verificar campos obrigatórios
-    if (!username || !email || !senha || !confirmaSenha) {
+    if (
+      !username.trim() ||
+      !email.trim() ||
+      !senha ||
+      !confirmaSenha
+    ) {
       return res.status(400).json({
         mensagem: "Preencha todos os campos."
       });
@@ -76,6 +105,12 @@ router.post("/register", async (req, res) => {
     });
 
   } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        mensagem: "Este e-mail já está cadastrado."
+      });
+    }
+
     console.error("Erro no cadastro:", error);
 
     return res.status(500).json({
@@ -85,11 +120,22 @@ router.post("/register", async (req, res) => {
 });
 
 // Login de usuário
-router.post("/login", async (req, res) => {
+router.post("/login", authLimiter, async (req, res) => {
   try {
     const { email, senha } = req.body;
 
-    if (!email || !senha) {
+    // Validar os tipos dos campos
+    if (
+      typeof email !== "string" ||
+      typeof senha !== "string"
+    ) {
+      return res.status(400).json({
+        mensagem: "Informe o e-mail e a senha corretamente."
+      });
+    }
+
+    // Verificar campos obrigatórios
+    if (!email.trim() || !senha) {
       return res.status(400).json({
         mensagem: "Informe o e-mail e a senha."
       });
