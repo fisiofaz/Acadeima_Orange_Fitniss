@@ -142,7 +142,9 @@
           </div>
           <p id="confirma-senha-helper" class="helper-text" aria-live="polite"></p>
         </div>
-  
+
+        <p id="register-message" class="helper-text" aria-live="polite"></p>
+
         <button class="form__button button" type="submit">
           INSCREVER-SE
         </button>
@@ -151,7 +153,7 @@
   
     <!-- Formulário de login -->
     <section class="container b-container" id="b-container">
-      <form class="form" id="b-form" method="post" action="../php/signin.php">
+      <form class="form" id="b-form">
         <h2 class="form_title title">Faça login no site</h2>
   
         <p class="form__span">
@@ -168,7 +170,7 @@
           <label for="login-password">Senha</label>
           <div class="password-field">
             <input class="form__input userPassword" id="login-password" type="password" placeholder="Digite sua senha"
-              name="password" autocomplete="current-password" required />
+              name="senha" autocomplete="current-password" required />
             <button class="password-toggle eye-icon3" type="button" aria-label="Mostrar senha"
               aria-controls="login-password" aria-pressed="false">
               <span class="lnr lnr-eye"></span>
@@ -179,6 +181,7 @@
         <a href="#" class="form__link">
           Esqueceu sua senha?
         </a>
+        <p id="login-message" class="helper-text" aria-live="polite"></p>
   
         <button class="form__button button" type="submit">
           ENTRAR

@@ -1,3 +1,54 @@
+// ---------- PROTEÇÃO DA ÁREA DE MEMBROS ---------- //
+async function verificarSessao() {
+  const token = sessionStorage.getItem("orange_token");
+
+  if (!token) {
+    window.location.replace("loginMembros.html");
+    return;
+  }
+
+  try {
+    const resposta = await fetch("http://localhost:3000/api/auth/me", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    if (!resposta.ok) {
+      throw new Error("Sessão inválida.");
+    }
+
+    const dados = await resposta.json();
+
+    const welcomeUser = document.getElementById("welcome-user");
+
+    if (welcomeUser) {
+      welcomeUser.textContent = `Olá, ${dados.usuario.username}`;
+    }
+
+  } catch (error) {
+    sessionStorage.removeItem("orange_token");
+    sessionStorage.removeItem("orange_usuario");
+
+    window.location.replace("loginMembros.html");
+  }
+}
+
+verificarSessao();
+
+// ---------- ENCERRAR SESSÃO ---------- //
+const logoutButton = document.getElementById("logout-button");
+
+if (logoutButton) {
+  logoutButton.addEventListener("click", () => {
+    sessionStorage.removeItem("orange_token");
+    sessionStorage.removeItem("orange_usuario");
+
+    window.location.replace("loginMembros.html");
+  });
+}
+
 function addNewClass() {
   const className = document.getElementById('class-name').value.trim();
   const classTime = document.getElementById('class-time').value;

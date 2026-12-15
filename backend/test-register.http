@@ -1,0 +1,10 @@
+### Cadastro de usuário
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "Nome do Usuário",
+  "email": "usuario@exemplo.com",
+  "senha": "SuaSenhaSegura123!",
+  "confirmaSenha": "SuaSenhaSegura123!"
+}

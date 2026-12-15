@@ -1,7 +1,6 @@
 /* ========================================
    CABEÇALHO - ORANGE FITNESS
 ======================================== */
-
 .site-header {
   width: 100%;
   position: relative;
@@ -10,7 +9,6 @@
 }
 
 /* Navegação superior */
-
 .header-top {
   display: flex;
   align-items: center;
@@ -32,7 +30,6 @@
 }
 
 /* Área principal */
-
 .header-main {
   display: flex;
   align-items: center;
@@ -42,7 +39,6 @@
 }
 
 /* Logo */
-
 .header-logo {
   display: flex;
   align-items: center;
@@ -56,7 +52,6 @@
 }
 
 /* Pesquisa */
-
 .header-search {
   position: relative;
   display: flex;
@@ -95,7 +90,6 @@
 }
 
 /* Sugestões da pesquisa */
-
 .header-search .list {
   position: absolute;
   top: calc(100% + 0.5rem);
@@ -128,7 +122,6 @@
 }
 
 /* Área do usuário e carrinho */
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -171,6 +164,30 @@
   font-weight: 600;
 }
 
+/* Identificação e botão de sair */
+.header-user-links span {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+#logout-button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#logout-button:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
 .header-cart img {
   width: 4rem;
   height: 4rem;
@@ -178,7 +195,6 @@
 }
 
 /* Navegação principal */
-
 .header-navigation {
   display: flex;
   align-items: center;
@@ -200,7 +216,6 @@
 }
 
 /* Botão mobile - será configurado na próxima etapa */
-
 .nav-button,
 .closebtn {
   display: none;
@@ -254,6 +269,19 @@
     display: flex;
     flex-direction: column;
   }
+
+    #logout-button {
+      border: none;
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-transform: none;
+      padding: 0;
+    }
+
+    .header-mobile-actions {
+      padding: 0;
+    }
 
   .header-top {
     display: none;
@@ -366,7 +394,6 @@
   }
 
   .header-mobile-actions {
-    padding: 1.5rem 0;
     border-bottom: 1px solid #444444;
   }
 
