@@ -62,9 +62,9 @@ router.post("/register", async (req, res) => {
 
     // Salvar usuário no banco
     const resultado = await pool.query(
-      `INSERT INTO cadastro (username, email, senha)
-       VALUES ($1, $2, $3)
-       RETURNING id, username, email, criado_em`,
+      `INSERT INTO cadastro (username, email, senha, fk_id_perfil)
+      VALUES ($1, $2, $3, 2)
+      RETURNING id, username, email, fk_id_perfil, criado_em`,
       [nome, emailNormalizado, senhaHash]
     );
 
@@ -99,9 +99,15 @@ router.post("/login", async (req, res) => {
 
     // Buscar usuário pelo e-mail
     const resultado = await pool.query(
-      `SELECT id, username, email, senha
-       FROM cadastro
-       WHERE email = $1`,
+      `SELECT
+        c.id,
+        c.username,
+        c.email,
+        c.senha,
+        p.nome AS perfil
+      FROM cadastro c
+      INNER JOIN perfis p ON p.id = c.fk_id_perfil
+      WHERE c.email = $1`,
       [emailNormalizado]
     );
 
@@ -129,7 +135,8 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       {
         id: usuario.id,
-        email: usuario.email
+        email: usuario.email,
+        perfil: usuario.perfil
       },
       process.env.JWT_SECRET,
       {
@@ -143,7 +150,8 @@ router.post("/login", async (req, res) => {
       usuario: {
         id: usuario.id,
         username: usuario.username,
-        email: usuario.email
+        email: usuario.email,
+        perfil: usuario.perfil
       }
     });
 
@@ -160,9 +168,14 @@ router.post("/login", async (req, res) => {
 router.get("/me", authMiddleware, async (req, res) => {
   try {
     const resultado = await pool.query(
-      `SELECT id, username, email
-       FROM cadastro
-       WHERE id = $1`,
+      `SELECT
+        c.id,
+        c.username,
+        c.email,
+        p.nome AS perfil
+      FROM cadastro c
+      INNER JOIN perfis p ON p.id = c.fk_id_perfil
+      WHERE c.id = $1`,
       [req.usuario.id]
     );
 

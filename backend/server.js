@@ -13,6 +13,9 @@ app.use(express.json());
 // Rotas de autenticação
 app.use("/api/auth", require("./routes/auth"));
 
+// Rotas de agendamentos
+app.use("/api/agendamentos", require("./routes/agendamentos"));
+
 // Rota inicial para testar o servidor
 app.get("/", (req, res) => {
   res.status(200).json({

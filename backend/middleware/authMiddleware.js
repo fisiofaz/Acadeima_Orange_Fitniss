@@ -16,7 +16,8 @@ function authMiddleware(req, res, next) {
 
     req.usuario = {
       id: decoded.id,
-      email: decoded.email
+      email: decoded.email,
+      perfil: decoded.perfil
     };
 
     next();
