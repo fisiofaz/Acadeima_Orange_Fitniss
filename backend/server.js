@@ -22,7 +22,10 @@ app.use(
     origin:
       process.env.NODE_ENV === "production"
         ? "https://orangefitness.netlify.app"
-        : process.env.FRONTEND_URL || "http://localhost:5500",
+        : [
+            "http://localhost:5500",
+            "http://127.0.0.1:5500"
+          ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
   })
@@ -34,6 +37,9 @@ app.use("/api/auth", require("./routes/auth"));
 
 // Rotas de agendamentos
 app.use("/api/agendamentos", require("./routes/agendamentos"));
+
+// Rotas administrativas
+app.use("/api/admin", require("./routes/admin"));
 
 // Rota inicial para testar o servidor
 app.get("/", (req, res) => {

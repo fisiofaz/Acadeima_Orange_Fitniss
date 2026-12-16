@@ -8,3 +8,35 @@ Content-Type: application/json
   "senha": "SuaSenhaSegura123!",
   "confirmaSenha": "SuaSenhaSegura123!"
 }
+
+### Teste administrativo sem token (esperado: 401)
+POST http://localhost:3000/api/admin/professores
+Content-Type: application/json
+
+{
+  "username": "Professor Teste",
+  "email": "professor@orangefitness.com",
+  "senha": "SENHA_DE_TESTE_LOCAL",
+  "especialidade": "Yoga"
+}
+
+### Teste administrativo com token de ALUNO (esperado: 403)
+POST http://localhost:3000/api/admin/professores
+Authorization: Bearer COLE_AQUI_O_TOKEN_DO_ALUNO
+Content-Type: application/json
+
+{
+  "username": "Professor Teste",
+  "email": "professor@orangefitness.com",
+  "senha": "SENHA_DE_TESTE_LOCAL",
+  "especialidade": "Yoga"
+}
+
+### Login do aluno
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "aluno2@teste.com",
+  "senha": "SUA_SENHA_LOCAL"
+}
