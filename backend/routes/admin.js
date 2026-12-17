@@ -416,5 +416,44 @@ router.patch("/professores/:id/desativar", async (req, res) => {
   }
 });
 
+// Ativar professor
+router.patch("/professores/:id/ativar", async (req, res) => {
+  const { id } = req.params;
+
+  if (!/^[1-9]\d*$/.test(id)) {
+    return res.status(400).json({
+      mensagem: "ID do professor inválido."
+    });
+  }
+
+  try {
+    const resultado = await pool.query(
+      `UPDATE professores
+       SET ativo = true
+       WHERE id = $1
+       RETURNING id, ativo`,
+      [Number(id)]
+    );
+
+    if (resultado.rows.length === 0) {
+      return res.status(404).json({
+        mensagem: "Professor não encontrado."
+      });
+    }
+
+    return res.status(200).json({
+      mensagem: "Professor ativado com sucesso!",
+      professor: resultado.rows[0]
+    });
+
+  } catch (erro) {
+    console.error("Erro ao ativar professor:", erro);
+
+    return res.status(500).json({
+      mensagem: "Erro interno ao ativar professor."
+    });
+  }
+});
+
 module.exports = router;
 

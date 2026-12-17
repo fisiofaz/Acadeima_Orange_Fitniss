@@ -244,16 +244,15 @@ loginForm.addEventListener("submit", async (event) => {
       throw new Error(dados.mensagem || "Não foi possível realizar o login.");
     }
 
-    // Guardar o token de autenticação
     sessionStorage.setItem("orange_token", dados.token);
+    sessionStorage.setItem("orange_usuario", JSON.stringify(dados.usuario));
 
-    // Guardar os dados básicos do usuário
-    sessionStorage.setItem(
-      "orange_usuario",
-      JSON.stringify(dados.usuario)
-    );
-
-    window.location.href = "membros.html";
+    // Redirecionar conforme o perfil
+    if (dados.usuario.perfil === "ADMIN") {
+      window.location.href = "admin.html";
+    } else {
+      window.location.href = "membros.html";
+    }
 
   } catch (error) {
     loginMessage.textContent = error.message;

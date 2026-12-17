@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Painel administrativo da Orange Fitness." />
+    <meta name="theme-color" content="#E7510B" />
+
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="shortcut icon" href="../images/3734orangelogo4.ico" type="image/x-icon" />
+
+    <title>Painel Administrativo | Orange Fitness</title>
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <a href="#dashboard" class="admin-brand">
+            <span>ORANGE</span>
+            <strong>FITNESS</strong>
+        </a>
+
+        <nav class="admin-navigation" aria-label="Navegação administrativa">
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#professores">Professores</a>
+            <a href="#aulas">Aulas</a>
+            <a href="#alunos">Alunos</a>
+            <a href="#agendamentos">Agendamentos</a>
+        </nav>
+
+        <div class="admin-user">
+            <span id="adminName">Administrador</span>
+            <span class="admin-role">ADMIN</span>
+            <a href="../../index.html" class="admin-back-button">
+                Voltar ao site
+            </a>
+            <button type="button" id="logoutButton">Sair</button>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="admin-banner" id="dashboard">
+            <img src="../images/banner-admin.png" alt="Academia Orange Fitness com equipamentos de treinamento" />
+
+            <div class="admin-banner-content">
+                <h1>Painel Administrativo</h1>
+                <p>Gerencie as atividades da Orange Fitness.</p>
+            </div>
+        </section>
+
+        <section class="admin-content">
+            <h2>Bem-vindo ao painel!</h2>
+            <p>Selecione uma opção na navegação para começar a gerenciar.</p>
+        </section>
+
+        <section id="professores" class="admin-content">
+            <div class="section-heading">
+                <div>
+                    <h2>Professores</h2>
+                    <p>Gerenciamento dos professores cadastrados.</p>
+                </div>
+
+                <button type="button" id="addTeacherButton">
+                    Novo professor
+                </button>
+            </div>
+
+            <dialog id="teacherDialog" class="admin-dialog">
+                <form id="teacherForm">
+                    <h2>Novo professor</h2>
+
+                    <label for="teacherName">Nome completo</label>
+                    <input type="text" id="teacherName" name="username" minlength="5" maxlength="50" required />
+
+                    <label for="teacherEmail">E-mail</label>
+                    <input type="email" id="teacherEmail" name="email" required />
+
+                    <label for="teacherPassword">Senha inicial</label>
+                    <input type="password" id="teacherPassword" name="password" minlength="8" maxlength="72" required />
+
+                    <label for="teacherSpecialty">Especialidade</label>
+                    <input type="text" id="teacherSpecialty" name="especialidade" maxlength="100" required />
+
+                    <div class="dialog-actions">
+                        <button type="button" id="cancelTeacherButton">
+                            Cancelar
+                        </button>
+
+                        <button type="submit">
+                            Cadastrar professor
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="editTeacherDialog" class="admin-dialog">
+                <form id="editTeacherForm">
+                    <h2>Editar professor</h2>
+            
+                    <input type="hidden" id="editTeacherId" />
+            
+                    <label for="editTeacherName">Nome completo</label>
+                    <input type="text" id="editTeacherName" minlength="5" maxlength="50" required />
+            
+                    <label for="editTeacherEmail">E-mail</label>
+                    <input type="email" id="editTeacherEmail" required />
+            
+                    <label for="editTeacherSpecialty">Especialidade</label>
+                    <input type="text" id="editTeacherSpecialty" maxlength="100" />
+            
+                    <label for="editTeacherBiography">Biografia</label>
+                    <textarea id="editTeacherBiography" rows="4"></textarea>
+            
+                    <div class="dialog-actions">
+                        <button type="button" id="cancelEditTeacherButton">
+                            Cancelar
+                        </button>
+            
+                        <button type="submit">
+                            Salvar alterações
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+
+            <div id="teachersMessage" role="status"></div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Especialidade</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="teachersTableBody">
+                        <tr>
+                            <td colspan="5">Carregando professores...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="aulas" class="admin-content">
+            <h2>Aulas</h2>
+            <p>Área de gerenciamento de aulas em desenvolvimento.</p>
+        </section>
+
+        <section id="alunos" class="admin-content">
+            <h2>Alunos</h2>
+            <p>Área de gerenciamento de alunos em desenvolvimento.</p>
+        </section>
+
+        <section id="agendamentos" class="admin-content">
+            <h2>Agendamentos</h2>
+            <p>Área de gerenciamento de agendamentos em desenvolvimento.</p>
+        </section>
+
+    </main>
+
+    <script src="../js/admin.js"></script>
+
+</body>
+
+</html>

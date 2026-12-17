@@ -4,6 +4,7 @@
 
 @import url("./reset.css");
 @import url("./global.css");
+@import url("./components/admin.css");
 @import url("./components/slider.css");
 @import url("./components/base.css");
 @import url("./components/@mediaQuery.css");
