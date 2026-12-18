@@ -154,8 +154,130 @@
         </section>
 
         <section id="aulas" class="admin-content">
-            <h2>Aulas</h2>
-            <p>Área de gerenciamento de aulas em desenvolvimento.</p>
+            <div class="section-heading">
+                <div>
+                    <h2>Gerenciamento de aulas</h2>
+                    <p>Cadastre, edite, cancele e acompanhe as aulas da academia.</p>
+                </div>
+
+                <button type="button" id="addClassButton">
+                    Nova aula
+                </button>
+            </div>
+
+            <div id="classesMessage" role="alert"></div>
+
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Aula</th>
+                            <th>Modalidade</th>
+                            <th>Professor</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Vagas</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="classesTableBody">
+                        <tr>
+                            <td colspan="8">Carregando aulas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Modal de cadastro de aulas -->
+            <dialog id="classDialog" class="admin-dialog">
+                <div class="dialog-header">
+                    <h2>Nova aula</h2>
+                </div>
+
+                <form id="classForm">
+
+                    <label for="className">Nome da aula</label>
+                    <input type="text" id="className" maxlength="100" required>
+
+                    <label for="classModality">Modalidade</label>
+                    <select id="classModality" required>
+                        <option value="">Selecione uma modalidade</option>
+                    </select>
+
+                    <label for="classTeacher">Professor</label>
+                    <select id="classTeacher">
+                        <option value="">Sem professor definido</option>
+                    </select>
+
+                    <label for="classDate">Data</label>
+                    <input type="date" id="classDate" required>
+
+                    <label for="classTime">Horário</label>
+                    <input type="time" id="classTime" required>
+
+                    <label for="classDuration">Duração (minutos)</label>
+                    <input type="number" id="classDuration" min="1" value="60" required>
+
+                    <label for="classCapacity">Capacidade de alunos</label>
+                    <input type="number" id="classCapacity" min="1" value="15" required>
+
+                    <div class="dialog-actions">
+                        <button type="submit">Cadastrar aula</button>
+                        <button type="button" id="cancelClassButton">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </form>
+            </dialog>
+
+            <!-- Modal de edição de aulas -->
+            <dialog id="editClassDialog" class="admin-dialog">
+                <div class="dialog-header">
+                    <h2>Editar aula</h2>
+                </div>
+
+                <form id="editClassForm">
+
+                    <input type="hidden" id="editClassId">
+
+                    <label for="editClassName">Nome da aula</label>
+                    <input type="text" id="editClassName" maxlength="100" required>
+            
+                    <label for="editClassModality">Modalidade</label>
+                    <select id="editClassModality" required>
+                        <option value="">Selecione uma modalidade</option>
+                    </select>
+            
+                    <label for="editClassTeacher">Professor</label>
+                    <select id="editClassTeacher">
+                        <option value="">Sem professor definido</option>
+                    </select>
+            
+                    <label for="editClassDate">Data</label>
+                    <input type="date" id="editClassDate" required>
+            
+                    <label for="editClassTime">Horário</label>
+                    <input type="time" id="editClassTime" required>
+            
+                    <label for="editClassDuration">Duração (minutos)</label>
+                    <input type="number" id="editClassDuration" min="1" required>
+            
+                    <label for="editClassCapacity">Capacidade de alunos</label>
+                    <input type="number" id="editClassCapacity" min="1" required>
+            
+                    <div class="dialog-actions">
+                        <button type="submit">Salvar alterações</button>
+            
+                        <button type="button" id="cancelEditClassButton">
+                            Cancelar
+                        </button>
+                    </div>
+            
+                </form>
+            </dialog>
         </section>
 
         <section id="alunos" class="admin-content">
