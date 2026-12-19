@@ -89,6 +89,70 @@ document.addEventListener("DOMContentLoaded", async () => {
     const editClassForm = document.getElementById("editClassForm");
     const cancelEditClassButton = document.getElementById("cancelEditClassButton");
 
+    // GERENCIAMENTO DE ALUNOS
+    const studentsTableBody = document.getElementById("studentsTableBody");
+    const studentsMessage = document.getElementById("studentsMessage");
+
+    // Modal de detalhes do aluno
+    const studentDetailsDialog = document.getElementById("studentDetailsDialog");
+    const closeStudentDetails = document.getElementById("closeStudentDetails");
+
+    closeStudentDetails.addEventListener("click", () => {
+        studentDetailsDialog.close();
+    });
+
+    // Modal de edição do aluno
+    const editStudentDialog = document.getElementById("editStudentDialog");
+    const editStudentForm = document.getElementById("editStudentForm");
+    const cancelEditStudent = document.getElementById("cancelEditStudent");
+
+    cancelEditStudent.addEventListener("click", () => {
+        editStudentDialog.close();
+    });
+
+    editStudentForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const alunoId = document.getElementById("editStudentId").value;
+
+        const alunoAtualizado = {
+            username: document.getElementById("editStudentName").value.trim(),
+            email: document.getElementById("editStudentEmail").value.trim()
+        };
+
+        try {
+            const resposta = await fetch(
+                `${API_URL}/api/admin/alunos/${alunoId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify(alunoAtualizado)
+                }
+            );
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(dados.mensagem || "Erro ao atualizar aluno.");
+            }
+
+            editStudentDialog.close();
+            editStudentForm.reset();
+
+            studentsMessage.textContent = "Aluno atualizado com sucesso!";
+            studentsMessage.style.color = "#16a34a";
+
+            await carregarAlunos(token);
+
+        } catch (erro) {
+            studentsMessage.textContent = erro.message;
+            studentsMessage.style.color = "#dc2626";
+        }
+    });
+
     // Abrir formulário de cadastro de aulas
     if (addClassButton && classDialog && classForm) {
       addClassButton.addEventListener("click", () => {
@@ -172,7 +236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Fechar formulário de edição
     if (cancelEditTeacherButton && editTeacherDialog) {
-      cancelEditTeacherButton.addEventListener("click", () => {
+        cancelEditTeacherButton.addEventListener("click", () => {
         editTeacherDialog.close();
       });
     }
@@ -388,6 +452,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Carregar aulas cadastradas
     await carregarAulas(token);
+
+    // Carregar alunos cadastrados
+    await carregarAlunos(token);
 
   } catch (erro) {
     console.error("Erro na autenticação:", erro);
@@ -820,7 +887,7 @@ async function carregarAulas(token) {
           }
       });
 
-acoes.appendChild(concluirButton);
+      acoes.appendChild(concluirButton);
 
       tabela.appendChild(linha);
     });
@@ -839,5 +906,94 @@ acoes.appendChild(concluirButton);
       mensagem.style.color = "red";
     }
   }
+}
+
+// CARREGAR ALUNOS
+async function carregarAlunos(token) {
+    const tabela = document.getElementById("studentsTableBody");
+    const mensagem = document.getElementById("studentsMessage");
+
+    try {
+        const resposta = await fetch(`${API_URL}/api/admin/alunos`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.mensagem || "Erro ao carregar alunos.");
+        }
+
+        tabela.innerHTML = "";
+
+        if (dados.alunos.length === 0) {
+            tabela.innerHTML = `
+                <tr>
+                    <td colspan="5">Nenhum aluno cadastrado.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        dados.alunos.forEach(aluno => {
+            const linha = document.createElement("tr");
+
+            const dataFormatada = new Date(aluno.criado_em)
+                .toLocaleDateString("pt-BR");
+
+            linha.innerHTML = `
+                <td>${aluno.id}</td>
+                <td>${aluno.username}</td>
+                <td>${aluno.email}</td>
+                <td>${dataFormatada}</td>
+                <td class="student-actions"></td>
+            `;
+
+            const acoes = linha.querySelector(".student-actions");
+
+            const visualizarButton = document.createElement("button");
+            visualizarButton.type = "button";
+            visualizarButton.textContent = "Visualizar";
+            visualizarButton.classList.add("btn-view-student");
+
+            acoes.appendChild(visualizarButton);
+
+            const editarButton = document.createElement("button");
+            editarButton.type = "button";
+            editarButton.textContent = "Editar";
+            editarButton.classList.add("btn-edit-student");
+
+            acoes.appendChild(editarButton);
+
+            visualizarButton.addEventListener("click", () => {
+                document.getElementById("detailStudentId").textContent = aluno.id;
+                document.getElementById("detailStudentName").textContent = aluno.username;
+                document.getElementById("detailStudentEmail").textContent = aluno.email;
+                document.getElementById("detailStudentDate").textContent = dataFormatada;
+
+                document.getElementById("studentDetailsDialog").showModal();
+            });
+
+            editarButton.addEventListener("click", () => {
+                document.getElementById("editStudentId").value = aluno.id;
+                document.getElementById("editStudentName").value = aluno.username;
+                document.getElementById("editStudentEmail").value = aluno.email;
+
+                document.getElementById("editStudentDialog").showModal();
+            });
+
+            tabela.appendChild(linha);
+        });
+
+        mensagem.textContent = "";
+
+    } catch (erro) {
+        console.error("Erro ao carregar alunos:", erro);
+
+        mensagem.textContent = erro.message;
+        mensagem.style.color = "#dc2626";
+    }
 }
 

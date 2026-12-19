@@ -5,13 +5,16 @@
   --color-primary: #E7510B;
   --color-secondary: #C94408;
   --color-background: #111111;
+  --color-backgroundRed: #dc2626;
+  --color-backgroundGreen: #16a34a;
+  --color-backgroundGreenLight: #15803d;
   --color-surface: #FFFFFF;
   --color-text: #222222;
   --color-text-light: #FFFFFF;
   --color-muted: #F4F4F4;
   --color-border: #DDDDDD;
 
-  /* Compatibilidade com o CSS existente */
+    /* Compatibilidade com o CSS existente */
   --color-p: var(--color-background);
   --color-geral: var(--color-primary);
   --color-secundary: var(--color-primary);

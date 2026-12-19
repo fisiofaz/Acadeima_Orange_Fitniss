@@ -1125,5 +1125,113 @@ router.patch("/aulas/:id/concluir", async (req, res) => {
   }
 });
 
+// ==========================================
+// GERENCIAMENTO DE ALUNOS
+// ==========================================
+
+// Listar alunos cadastrados
+router.get("/alunos", async (req, res) => {
+  try {
+    const resultado = await pool.query(
+      `SELECT
+          id,
+          username,
+          email,
+          criado_em
+       FROM cadastro
+       WHERE fk_id_perfil = 2
+       ORDER BY username ASC`
+    );
+
+    return res.status(200).json({
+      alunos: resultado.rows
+    });
+
+  } catch (error) {
+    console.error("Erro ao listar alunos:", error);
+
+    return res.status(500).json({
+      mensagem: "Erro interno ao listar alunos."
+    });
+  }
+});
+
+// Editar dados de um aluno
+router.put("/alunos/:id", async (req, res) => {
+  const { id } = req.params;
+  const { username, email } = req.body;
+
+  try {
+    if (!Number.isInteger(Number(id)) || Number(id) <= 0) {
+      return res.status(400).json({
+        mensagem: "ID do aluno inválido."
+      });
+    }
+
+    if (
+      typeof username !== "string" ||
+      typeof email !== "string" ||
+      !username.trim() ||
+      !email.trim()
+    ) {
+      return res.status(400).json({
+        mensagem: "Nome e e-mail são obrigatórios."
+      });
+    }
+
+    const nome = username.trim();
+    const emailNormalizado = email.trim().toLowerCase();
+
+    if (nome.length > 50) {
+      return res.status(400).json({
+        mensagem: "O nome deve ter no máximo 50 caracteres."
+      });
+    }
+
+    if (
+      emailNormalizado.length > 255 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado)
+    ) {
+      return res.status(400).json({
+        mensagem: "Informe um e-mail válido."
+      });
+    }
+
+    const resultado = await pool.query(
+      `UPDATE cadastro
+       SET username = $1,
+           email = $2
+       WHERE id = $3
+         AND fk_id_perfil = 2
+       RETURNING id, username, email, criado_em`,
+      [nome, emailNormalizado, Number(id)]
+    );
+
+    if (resultado.rowCount === 0) {
+      return res.status(404).json({
+        mensagem: "Aluno não encontrado."
+      });
+    }
+
+    return res.status(200).json({
+      mensagem: "Aluno atualizado com sucesso!",
+      aluno: resultado.rows[0]
+    });
+
+  } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        mensagem: "Este e-mail já está cadastrado."
+      });
+    }
+
+    console.error("Erro ao atualizar aluno:", error);
+
+    return res.status(500).json({
+      mensagem: "Erro interno ao atualizar aluno."
+    });
+  }
+});
+
 module.exports = router;
 

@@ -15,11 +15,13 @@ html {
 
 body {
     min-height: 100vh;
-    background: #f4f4f4;
-    color: #222;
+    background: var(--color-muted);
+    color: var(--color-text);
 }
 
-/* NAVEGAÇÃO SUPERIOR */
+/* ==========================================
+   NAVEGAÇÃO SUPERIOR
+========================================== */
 
 .admin-header {
     width: 100%;
@@ -29,8 +31,8 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 30px;
-    background: #111;
-    border-bottom: 3px solid #E7510B;
+    background: var(--color-background);
+    border-bottom: 3px solid var(--color-primary);
 }
 
 .admin-brand {
@@ -44,11 +46,11 @@ body {
 }
 
 .admin-brand span {
-    color: #E7510B;
+    color: var(--color-primary);
 }
 
 .admin-brand strong {
-    color: #fff;
+    color: var(--color-text-light);
 }
 
 /* MENU */
@@ -63,17 +65,17 @@ body {
 
 .admin-navigation a {
     padding: 12px 14px;
-    color: #fff;
+    color: var(--color-text-light);
     text-decoration: none;
     font-size: 1.4rem;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     transition: background 0.3s ease;
 }
 
 .admin-navigation a:hover,
 .admin-navigation a.active {
-    background: #E7510B;
+    background: var(--color-primary);
 }
 
 /* USUÁRIO ADMINISTRADOR */
@@ -82,37 +84,39 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #fff;
+    color: var(--color-text-light);
     font-size: 1.4rem;
 }
 
 .admin-role {
-    color: #E7510B;
+    color: var(--color-primary);
     font-weight: 700;
 }
 
 #logoutButton {
     padding: 9px 15px;
-    border: 1px solid #E7510B;
-    border-radius: 5px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
     background: transparent;
-    color: #fff;
+    color: var(--color-text-light);
     cursor: pointer;
     transition: 0.3s;
 }
 
 #logoutButton:hover {
-    background: #E7510B;
+    background: var(--color-primary);
 }
 
-/* BANNER */
+/* ==========================================
+   BANNER ADMINISTRATIVO
+========================================== */
 
 .admin-banner {
     position: relative;
     width: 100%;
     height: 360px;
     overflow: hidden;
-    background: #111;
+    background: var(--color-background);
 }
 
 .admin-banner img {
@@ -138,12 +142,12 @@ body {
     top: 50%;
     left: 7%;
     transform: translateY(-50%);
-    color: #fff;
+    color: var(--color-text-light);
 }
 
 .admin-banner-content h1 {
     margin-bottom: 15px;
-    color: #fff;
+    color: var(--color-text-light);
     font-size: clamp(2.8rem, 5vw, 5rem);
     font-weight: 900;
     text-transform: uppercase;
@@ -151,32 +155,37 @@ body {
 
 .admin-banner-content p {
     font-size: 1.8rem;
+    color: var(--color-text-light);
 }
 
-/* CONTEÚDO */
+/* ==========================================
+   CONTEÚDO ADMINISTRATIVO
+========================================== */
 
 .admin-content {
     width: 90%;
     max-width: 1400px;
     margin: 35px auto;
     padding: 30px;
-    background: #fff;
-    border-radius: 10px;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
     box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
 }
 
 .admin-content h2 {
     margin-bottom: 12px;
     font-size: 2.4rem;
-    color: #222;
+    color: var(--color-text);
 }
 
 .admin-content p {
     font-size: 1.5rem;
-    color: #666;
+    color: var(--color-text);
 }
 
-/* CABEÇALHO DAS SEÇÕES */
+/* ==========================================
+   CABEÇALHO DAS SEÇÕES
+========================================== */
 
 .section-heading {
     display: flex;
@@ -186,22 +195,27 @@ body {
     margin-bottom: 25px;
 }
 
-#addTeacherButton {
+#addTeacherButton,
+#addClassButton {
     padding: 12px 20px;
     border: none;
-    border-radius: 6px;
-    background: #E7510B;
-    color: #fff;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-text-light);
     font-size: 1.4rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.3s ease;
 }
 
-#addTeacherButton:hover {
-    background: #C94408;
+#addTeacherButton:hover,
+#addClassButton:hover {
+    background: var(--color-secondary);
 }
 
-/* TABELA */
+/* ==========================================
+   TABELAS ADMINISTRATIVAS
+========================================== */
 
 .admin-table-container {
     width: 100%;
@@ -218,15 +232,17 @@ body {
 .admin-table td {
     padding: 15px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .admin-table th {
-    background: #222;
-    color: #fff;
+    background: var(--color-background);
+    color: var(--color-text-light);
 }
 
-/* RESPONSIVIDADE */
+/* ==========================================
+   RESPONSIVIDADE DO PAINEL ADMINISTRATIVO
+========================================== */
 
 @media (max-width: 1000px) {
     .admin-header {
@@ -298,8 +314,10 @@ body {
     max-width: 500px;
     margin: auto;
     padding: 30px;
-    border: none;
-    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
 }
 
@@ -315,34 +333,38 @@ body {
 
 .admin-dialog h2 {
     margin-bottom: 15px;
-    color: #E7510B;
+    color: var(--color-primary);
     text-align: center;
 }
 
 .admin-dialog label {
     font-weight: 600;
-    color: #222;
+    color: var(--color-text);
 }
 
-/* Campos dos formulários de cadastro e edição */
 .admin-dialog input,
-.admin-dialog textarea {
+.admin-dialog textarea,
+.admin-dialog select {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-muted);
+    color: var(--color-text);
     font-family: inherit;
     font-size: 15px;
     resize: vertical;
 }
 
 .admin-dialog input:focus,
-.admin-dialog textarea:focus {
-    outline: 2px solid #E7510B;
-    border-color: #E7510B;
+.admin-dialog textarea:focus,
+.admin-dialog select:focus {
+    outline: 2px solid var(--color-primary);
+    border-color: var(--color-primary);
 }
 
-/* Área dos botões */
+/* ÁREA DOS BOTÕES */
+
 .dialog-actions {
     display: flex;
     justify-content: flex-end;
@@ -353,39 +375,42 @@ body {
 .dialog-actions button {
     padding: 11px 16px;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-weight: 600;
     transition: background 0.3s ease;
 }
 
-/* Botões cancelar */
+/* BOTÕES CANCELAR */
+
 #cancelTeacherButton,
 #cancelEditTeacherButton {
-    background: #ddd;
-    color: #222;
+    background: var(--color-muted);
+    color: var(--color-text);
 }
 
 #cancelTeacherButton:hover,
 #cancelEditTeacherButton:hover {
-    background: #bbb;
+    background: var(--color-border);
 }
 
-/* Botões cadastrar e salvar */
+/* BOTÕES CADASTRAR E SALVAR */
+
 #teacherForm button[type="submit"],
 #editTeacherForm button[type="submit"] {
-    background: #E7510B;
-    color: white;
+    background: var(--color-primary);
+    color: var(--color-text-light);
 }
 
 #teacherForm button[type="submit"]:hover,
 #editTeacherForm button[type="submit"]:hover {
-    background: #c94308;
+    background: var(--color-secondary);
 }
 
-/* Foco acessível */
+/* FOCO ACESSÍVEL */
+
 .admin-dialog button:focus-visible {
-    outline: 3px solid #E7510B;
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
 }
 
@@ -414,8 +439,8 @@ body {
     padding: 9px 14px;
     margin: 3px;
     border: none;
-    border-radius: 6px;
-    color: #fff;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-light);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -423,37 +448,37 @@ body {
 }
 
 .btn-edit-teacher {
-    background: #E7510B;
+    background: var(--color-primary);
 }
 
 .btn-edit-teacher:hover {
-    background: #c94308;
+    background: var(--color-secondary);
     transform: translateY(-2px);
 }
 
 .btn-deactivate-teacher {
-    background: #dc3545;
+    background: var(--color-backgroundRed);
 }
 
 .btn-deactivate-teacher:hover {
-    background: #b02a37;
+    background: var(--color-sub);
     transform: translateY(-2px);
 }
 
 .btn-activate-teacher {
-    background: #198754;
+    background: var(--color-backgroundGreen);
 }
 
 .btn-activate-teacher:hover {
-    background: #146c43;
+    background: var(--color-backgroundGreenLight);
     transform: translateY(-2px);
 }
 
 .btn-edit-teacher:disabled,
 .btn-deactivate-teacher:disabled,
 .btn-activate-teacher:disabled {
-    background: #999;
-    color: #eee;
+    background: var(--color-muted);
+    color: var(--color-text);
     cursor: not-allowed;
     opacity: 0.65;
     transform: none;
@@ -477,23 +502,26 @@ body {
     }
 }
 
-/* Status das aulas */
+/* ==========================================
+   STATUS DAS AULAS
+========================================== */
+
 .class-status {
     display: inline-block;
     padding: 5px 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 12px;
     font-weight: 700;
     text-align: center;
 }
 
 .status-agendada {
-    color: #166534;
+    color: var(--color-backgroundGreenLight);
     background-color: #dcfce7;
 }
 
 .status-cancelada {
-    color: #991b1b;
+    color: var(--color-backgroundRed);
     background-color: #fee2e2;
 }
 
@@ -515,7 +543,7 @@ body {
 
 .class-actions button {
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: 8px 12px;
     font-size: 12px;
     font-weight: 700;
@@ -528,138 +556,97 @@ body {
 }
 
 .btn-edit-class {
-    background-color: #2563eb;
-    color: #fff;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
 }
 
 .btn-edit-class:hover:not(:disabled) {
-    background-color: #1d4ed8;
+    background-color: var(--color-secondary);
 }
 
 .btn-cancel-class {
-    background-color: #dc2626;
-    color: #fff;
+    background-color: var(--color-backgroundRed);
+    color: var(--color-text-light);
 }
 
 .btn-cancel-class:hover:not(:disabled) {
-    background-color: #b91c1c;
+    background-color: var(--color-sub);
 }
 
 .btn-complete-class {
-    background-color: #16a34a;
-    color: #fff;
+    background-color: var(--color-backgroundGreen);
+    color: var(--color-text-light);
 }
 
 .btn-complete-class:hover:not(:disabled) {
-    background-color: #15803d;
+    background-color: var(--color-backgroundGreenLight);
 }
 
 .class-actions button:disabled {
-    background-color: #d1d5db;
-    color: #6b7280;
+    background-color: var(--color-muted);
+    color: var(--color-text);
     cursor: not-allowed;
     opacity: 0.7;
 }
 
 /* ==========================================
-   FORMULÁRIOS - CADASTRO E EDIÇÃO DE AULAS
+   AÇÕES DA TABELA DE ALUNOS
 ========================================== */
 
-.admin-dialog {
-    width: min(500px, calc(100% - 32px));
-    max-height: 90vh;
-    overflow-y: auto;
-    margin: auto;
-    padding: 28px;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    background-color: #fff;
-    color: #1f2937;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+.student-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-.admin-dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(3px);
+.student-actions button {
+    border: none;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
 }
 
-.admin-dialog .dialog-header {
-    margin-bottom: 24px;
+.btn-view-student,
+.btn-edit-student {
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.admin-dialog .dialog-header h2 {
-    margin: 0;
-    color: #f97316;
-    font-size: 24px;
-    font-weight: 800;
+.btn-view-student {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
 }
 
-.admin-dialog form {
+.btn-view-student:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-1px);
+}
+
+.btn-edit-student {
+    background-color: var(--color-background);
+    color: var(--color-text-light);
+}
+
+.btn-edit-student:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-1px);
+}
+
+.student-details {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-}
-
-.admin-dialog form label {
-    margin-top: 8px;
-    color: #374151;
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.admin-dialog form input,
-.admin-dialog form select {
-    width: 100%;
-    min-height: 42px;
-    padding: 10px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background-color: #f9fafb;
-    color: #1f2937;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.admin-dialog form input:focus,
-.admin-dialog form select:focus {
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-}
-
-.admin-dialog .dialog-actions {
-    display: flex;
-    justify-content: flex-end;
     gap: 12px;
-    margin-top: 24px;
+    margin: 20px 0;
 }
 
-.admin-dialog .dialog-actions button {
-    min-height: 42px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.admin-dialog .dialog-actions button[type="submit"] {
-    background-color: #f97316;
-    color: #fff;
-}
-
-.admin-dialog .dialog-actions button[type="submit"]:hover {
-    background-color: #ea580c;
-}
-
-.admin-dialog .dialog-actions button[type="button"] {
-    background-color: #e5e7eb;
-    color: #374151;
-}
-
-.admin-dialog .dialog-actions button[type="button"]:hover {
-    background-color: #d1d5db;
+.student-details p {
+    margin: 0;
+    line-height: 1.5;
 }

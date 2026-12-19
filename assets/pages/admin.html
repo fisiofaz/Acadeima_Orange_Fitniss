@@ -281,8 +281,89 @@
         </section>
 
         <section id="alunos" class="admin-content">
-            <h2>Alunos</h2>
-            <p>Área de gerenciamento de alunos em desenvolvimento.</p>
+        
+            <div class="section-heading">
+                <div>
+                    <h2>Gerenciamento de alunos</h2>
+                    <p>Consulte os alunos cadastrados na Orange Fitness.</p>
+                </div>
+            </div>
+        
+            <div id="studentsMessage" role="alert"></div>
+        
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Data de cadastro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="5">Carregando alunos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- MODAL DE DETALHES DO ALUNO -->
+            <dialog id="studentDetailsDialog" class="admin-dialog">
+            
+                <div class="dialog-header">
+                    <h2>Detalhes do aluno</h2>
+                </div>
+            
+                <div class="student-details">
+                    <p><strong>ID:</strong> <span id="detailStudentId"></span></p>
+            
+                    <p><strong>Nome:</strong> <span id="detailStudentName"></span></p>
+            
+                    <p><strong>E-mail:</strong> <span id="detailStudentEmail"></span></p>
+            
+                    <p><strong>Data de cadastro:</strong> <span id="detailStudentDate"></span></p>
+                </div>
+            
+                <div class="dialog-actions">
+                    <button type="button" id="closeStudentDetails">
+                        Fechar
+                    </button>
+                </div>
+            
+            </dialog>
+
+            <!-- MODAL DE EDIÇÃO DO ALUNO -->
+            <dialog id="editStudentDialog" class="admin-dialog">
+            
+                <div class="dialog-header">
+                    <h2>Editar aluno</h2>
+                </div>
+            
+                <form id="editStudentForm">
+            
+                    <input type="hidden" id="editStudentId">
+            
+                    <label for="editStudentName">Nome do aluno</label>
+                    <input type="text" id="editStudentName" maxlength="50" required>
+            
+                    <label for="editStudentEmail">E-mail</label>
+                    <input type="email" id="editStudentEmail" maxlength="255" required>
+            
+                    <div class="dialog-actions">
+                        <button type="submit">Salvar alterações</button>
+            
+                        <button type="button" id="cancelEditStudent">
+                            Cancelar
+                        </button>
+                    </div>
+            
+                </form>
+            
+            </dialog>
         </section>
 
         <section id="agendamentos" class="admin-content">
