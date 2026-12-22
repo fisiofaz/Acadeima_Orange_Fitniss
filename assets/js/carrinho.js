@@ -1,20 +1,29 @@
 const cartItems = [];
 let total = 0;
 
-function addToCartAddon(addonName, price) {
-  const existingItem = cartItems.some(item =>
-    item.name === addonName && item.type === "adicional"
+function addToCartAddon(addonId, addonName, price) {
+  // Remove qualquer adicional selecionado anteriormente.
+  const index = cartItems.findIndex(item =>
+    item.type === "adicional"
   );
 
-  if (!existingItem) {
-    cartItems.push({
-      name: addonName,
-      price: price,
-      type: "adicional"
-    });
-
-    total += price;
+  if (index !== -1) {
+    cartItems.splice(index, 1);
   }
+
+  // Adiciona o novo pacote.
+  cartItems.push({
+    id: Number(addonId),
+    name: addonName,
+    price: Number(price),
+    type: "adicional"
+  });
+
+  // Recalcula o total.
+  total = cartItems.reduce(
+    (soma, item) => soma + Number(item.price),
+    0
+  );
 
   updateCart();
 }
@@ -43,40 +52,80 @@ function toggleCheckbox(checkbox) {
   const addonPrice = Number(checkbox.dataset.addonPrice);
 
   if (checkbox.name === "plano") {
-    // Remove todos os planos anteriores do carrinho.
-    const planosAnteriores = cartItems.filter(item =>
-      item.type === "plano" ||
-      item.name.startsWith("Plano ")
-    );
+    const jaSelecionado =
+      checkbox.dataset.selecionado === "true";
 
-    planosAnteriores.forEach(plano => {
-      const index = cartItems.indexOf(plano);
-
-      if (index !== -1) {
-        cartItems.splice(index, 1);
-        total -= Number(plano.price);
+    // Remover todos os planos anteriores
+    for (let i = cartItems.length - 1; i >= 0; i--) {
+      if (
+        cartItems[i].type === "plano" ||
+        cartItems[i].name.startsWith("Plano ")
+      ) {
+        cartItems.splice(i, 1);
       }
+    }
+
+    // Atualizar o estado dos planos
+    document.querySelectorAll('input[name="plano"]').forEach(campo => {
+      campo.dataset.selecionado = "false";
     });
 
-    // Adiciona o plano selecionado.
-    if (checkbox.checked) {
+    if (jaSelecionado) {
+      checkbox.checked = false;
+    } else {
+      checkbox.dataset.selecionado = "true";
+
       cartItems.push({
+        id: Number(checkbox.dataset.planId),
         name: addonName,
         price: addonPrice,
         type: "plano"
       });
-
-      total += addonPrice;
     }
+
+    total = cartItems.reduce(
+      (soma, item) => soma + Number(item.price),
+      0
+    );
 
     updateCart();
     return;
   }
 
-  if (checkbox.checked) {
-    addToCartAddon(addonName, addonPrice);
-  } else {
-    removeAddonFromCart(addonName, addonPrice);
+  if (checkbox.name === "pacote_adicional") {
+    const jaSelecionado =
+      checkbox.dataset.selecionado === "true";
+
+    // Limpar o estado dos outros pacotes
+    document.querySelectorAll('input[name="pacote_adicional"]').forEach(campo => {
+      campo.dataset.selecionado = "false";
+    });
+
+    // Remover o adicional anterior
+    for (let i = cartItems.length - 1; i >= 0; i--) {
+      if (cartItems[i].type === "adicional") {
+        cartItems.splice(i, 1);
+      }
+    }
+
+    if (jaSelecionado) {
+      checkbox.checked = false;
+    } else {
+      checkbox.dataset.selecionado = "true";
+
+      addToCartAddon(
+        checkbox.dataset.addonId,
+        addonName,
+        addonPrice
+      );
+    }
+
+    total = cartItems.reduce(
+      (soma, item) => soma + Number(item.price),
+      0
+    );
+
+    updateCart();
   }
 }
 
@@ -155,9 +204,12 @@ function carregarCarrinhoDoLocalStorage() {
     );
 
     campos.forEach(campo => {
-      campo.checked = cartItems.some(item =>
+      const selecionado = cartItems.some(item =>
         item.name === campo.dataset.addonName
       );
+
+      campo.checked = selecionado;
+      campo.dataset.selecionado = selecionado ? "true" : "false";
     });
 
     updateCart();
@@ -186,8 +238,12 @@ document.addEventListener('DOMContentLoaded', function () {
     botaoFinalizar.addEventListener('click', function (event) {
       event.preventDefault();
 
-      if (cartItems.length === 0) {
-        alert('Selecione um plano ou adicional antes de finalizar.');
+      const planoSelecionado = cartItems.some(
+        item => item.type === "plano" && Number.isInteger(item.id)
+      );
+
+      if (!planoSelecionado) {
+        alert('Selecione um plano antes de finalizar a compra.');
         return;
       }
 
@@ -197,6 +253,3 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
-
-
-

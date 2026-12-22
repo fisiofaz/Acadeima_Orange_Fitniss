@@ -98,7 +98,7 @@
             <span class="plan-card-a__best">O mais vantajoso</span>
             <ul class="plan-card-a__row">
               <li class="plan-card-a__col plan-card-a__col--inline">                
-                <input type="radio" name="plano" data-addon-name="Plano Básico Black" data-addon-price="50" onclick="toggleCheckbox(this)">
+                <input type="radio" name="plano" data-plan-id="1" data-addon-name="Plano Básico Black" data-addon-price="50" onclick="toggleCheckbox(this)">
                 <h3 class="plan-card-a__plan-name">Plano Básico Black</h3>
               </li>
               <li class="plan-card-a__col plan-card-a__col--desktop">
@@ -120,7 +120,7 @@
           <div class="plan-card-a" >
             <ul class="plan-card-a__row">
               <li class="plan-card-a__col plan-card-a__col--inline">
-                <input type="radio" name="plano" data-addon-name="Plano Premium" data-addon-price="80" onclick="toggleCheckbox(this)">
+                <input type="radio" name="plano" data-plan-id="2" data-addon-name="Plano Premium" data-addon-price="80" onclick="toggleCheckbox(this)">
                 <h3 class="plan-card-a__plan-name">Plano Premium</h3>
               </li>
               <li class="plan-card-a__col plan-card-a__col--desktop">
@@ -137,12 +137,12 @@
             </ul>
             <div class="plan-card-a__footer">
               <p class="plan-card-a__description">Plano de acesso a duas modalidade de treinamento</p>
-            </div>              
-          </div>           
+            </div>
+          </div>
           <div class="plan-card-a" >
             <ul class="plan-card-a__row">
               <li class="plan-card-a__col plan-card-a__col--inline">
-                <input type="radio" name="plano" data-addon-name="Plano VIP" data-addon-price="120" onclick="toggleCheckbox(this)">
+                <input type="radio" name="plano" data-plan-id="3" data-addon-name="Plano VIP" data-addon-price="120" onclick="toggleCheckbox(this)">
                 <h3 class="plan-card-a__plan-name">Plano VIP</h3>
               </li>
               <li class="plan-card-a__col plan-card-a__col--desktop">
@@ -163,76 +163,113 @@
           </div>
           </div>  
           <div class="addons-list">
-          <h2 class="headline">Quer complementar seu plano?</h2>
-          <div class="addons-card">
-            <div class="addons-card__top-card">
-              <div class="addons-card-geral">
-                <div class="addons-card__preco">
-                  <ul class="plan-card-a__row">
-                    <li class="plan-card-a__col plan-card-a__col--inline">
-                    <span class="plan-card-a__checkbox">
-                      <input type="checkbox" id="fitCoachCheckbox" class="addon-checkbox" data-addon-name="FIT COACH" data-addon-price="40" onclick="toggleCheckbox(this)">    
-                    </span>
-                  <h3 class="plan-card-a__plan-name">ORANGE FIT COACH</h3>                
-                </li>
-                <li class="plan-card-a__col">
-                  <p class="plan-card-a__info-preco">R$40/mês</p>
-                </li>
-                </ul>            
-              </div>             
-              <div class="addons-card__description">
-                <p class="plan-card-a__description">Escolha seu professor, defina seu objetivo e tenha mais resultados! Tire suas dúvidas e personalize seu treino através de chamadas de vídeo periódicas com um professor especializado. O pacote inclui: 12 consultas + chat (Permanência mínima de doze meses)                
-                </p>
-              </div>
-              </div>  
-            </div>
-          </div>
-          <div class="addons-card">
-             <div class="addons-card__top-card">
-              <div class="addons-card-geral">
-                <div class="addons-card__preco">
-                <ul class="plan-card-a__row">
-                  <li class="plan-card-a__col plan-card-a__col--inline">
-                  <span class="plan-card-a__checkbox">
-                    <input type="checkbox" id="fitNutriBodyCheckbox" class="addon-checkbox" data-addon-name="FIT NUTRI + FIT BODY" data-addon-price="40" onclick="toggleCheckbox(this)">                
-                  </span>
-                  <h3 class="plan-card-a__plan-name">ORANGE FIT NUTRI + ORANGE FIT BODY</h3>                
-                </li>
-                <li class="plan-card-a__col">
-                  <p class="plan-card-a__info-preco">R$40/mês</p>
-                </li>
-                </ul>                
-              </div>             
-              <div class="addons-card__description">
-                <p class="plan-card-a__description">Potencialize os resultados do seu treino com um pacote anual de bioimpedâncias e consultas online com um nutricionista especializado no seu objetivo! Com Orange Fit Nutri + Orange Fit Body, você tem acesso a 4 consultas com nutri + plano alimentar personalizado + chat exclusivo com o nutricionista + 12 exames de bioimpedância em unidades Orange Fit            
-                </p>
-              </div>
+            <h2 class="headline">Quer complementar seu plano?</h2>
+            <div class="addons-card">
+              <div class="addons-card__top-card">
+                <div class="addons-card-geral">
+                  <div class="addons-card__preco">
+                    <ul class="plan-card-a__row">
+                      <li class="plan-card-a__col plan-card-a__col--inline">
+                        <span class="plan-card-a__checkbox">
+                          <input type="radio" name="pacote_adicional" id="addon1" data-addon-id="1"
+                            data-addon-name="Orange Fit Body" data-addon-price="10" onclick="toggleCheckbox(this)">
+                        </span>
+                        <h3 class="plan-card-a__plan-name">ORANGE FIT BODY</h3>
+                      </li>
+                      <li class="plan-card-a__col">
+                        <p class="plan-card-a__info-preco">R$ 10/mês</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="addons-card__description">
+                    <p class="plan-card-a__description">
+                      Pacote de 12 bioimpedâncias e acompanhamento da evolução corporal.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="addons-card">
-            <div class="addons-card__top-card">
-              <div class="addons-card-geral">
-                <div class="addons-card__preco">
-                <ul class="plan-card-a__row">
-                  <li class="plan-card-a__col plan-card-a__col--inline">
-                  <span class="plan-card-a__checkbox">
-                    <input type="checkbox" id="fitBodyCheckbox" class="addon-checkbox" data-addon-name="FIT BODY" data-addon-price="10" onclick="toggleCheckbox(this)">
-                  </span>
-                  <h3 class="plan-card-a__plan-name">ORANGE FIT BODY</h3>                
-                </li>
-                <li class="plan-card-a__col">
-                  <p class="plan-card-a__info-preco">R$10/mês</p>
-                </li>
-                </ul>                
-              </div>             
-              <div class="addons-card__description">
-                <p class="plan-card-a__description">Acelere seus resultados acompanhando seus níveis de massa magra, gordura corporal e muito mais! Com esse pacote, você faz 12 bioimpedâncias em qualquer unidade que tenha o totem ou a balança do Orange Fit Body, e ainda tem gráficos detalhados de evolução do seu corpo ao longo do tempo
-                </p>
+            
+            <div class="addons-card">
+              <div class="addons-card__top-card">
+                <div class="addons-card-geral">
+                  <div class="addons-card__preco">
+                    <ul class="plan-card-a__row">
+                      <li class="plan-card-a__col plan-card-a__col--inline">
+                        <span class="plan-card-a__checkbox">
+                          <input type="radio" name="pacote_adicional" id="addon2" data-addon-id="2"
+                            data-addon-name="Orange Fit Coach + Orange Fit Body" data-addon-price="50"
+                            onclick="toggleCheckbox(this)">
+                        </span>
+                        <h3 class="plan-card-a__plan-name">ORANGE FIT COACH + ORANGE FIT BODY</h3>
+                      </li>
+                      <li class="plan-card-a__col">
+                        <p class="plan-card-a__info-preco">R$ 50/mês</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="addons-card__description">
+                    <p class="plan-card-a__description">
+                      Acompanhamento personalizado com professor e serviços Orange Fit Body.
+                    </p>
+                  </div>
+                </div>
               </div>
-              </div> 
             </div>
-          </div>    
+            
+            <div class="addons-card">
+              <div class="addons-card__top-card">
+                <div class="addons-card-geral">
+                  <div class="addons-card__preco">
+                    <ul class="plan-card-a__row">
+                      <li class="plan-card-a__col plan-card-a__col--inline">
+                        <span class="plan-card-a__checkbox">
+                          <input type="radio" name="pacote_adicional" id="addon3" data-addon-id="3"
+                            data-addon-name="Orange Fit Body + Orange Fit Nutri" data-addon-price="50"
+                            onclick="toggleCheckbox(this)">
+                        </span>
+                        <h3 class="plan-card-a__plan-name">ORANGE FIT BODY + ORANGE FIT NUTRI</h3>
+                      </li>
+                      <li class="plan-card-a__col">
+                        <p class="plan-card-a__info-preco">R$ 50/mês</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="addons-card__description">
+                    <p class="plan-card-a__description">
+                      Consultas nutricionais, plano alimentar e acompanhamento corporal.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="addons-card">
+              <div class="addons-card__top-card">
+                <div class="addons-card-geral">
+                  <div class="addons-card__preco">
+                    <ul class="plan-card-a__row">
+                      <li class="plan-card-a__col plan-card-a__col--inline">
+                        <span class="plan-card-a__checkbox">
+                          <input type="radio" name="pacote_adicional" id="addon4" data-addon-id="4"
+                            data-addon-name="Orange Fit Body + Orange Fit Nutri + Orange Fit Coach" data-addon-price="80"
+                            onclick="toggleCheckbox(this)">
+                        </span>
+                        <h3 class="plan-card-a__plan-name">ORANGE FIT BODY + ORANGE FIT NUTRI + ORANGE FIT COACH</h3>
+                      </li>
+                      <li class="plan-card-a__col">
+                        <p class="plan-card-a__info-preco">R$ 80/mês</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="addons-card__description">
+                    <p class="plan-card-a__description">
+                      Pacote completo com acompanhamento nutricional, corporal e orientação de professor.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div> 
         </div>
         <div class="sidebar">

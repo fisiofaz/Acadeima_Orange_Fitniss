@@ -5,55 +5,130 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const paymentDetails = document.querySelectorAll('.paymentDetails');
 
-  function configurarFormulario(formId, mensagem) {
-    const form = document.getElementById(formId);
+  // Recuperar os itens selecionados no carrinho
+  let itensCarrinho = [];
 
-    if (!form) {
+  try {
+    itensCarrinho = JSON.parse(
+      localStorage.getItem('itensCarrinho') || '[]'
+    );
+
+    if (!Array.isArray(itensCarrinho)) {
+      itensCarrinho = [];
+    }
+  } catch (error) {
+    console.error('Erro ao recuperar os itens do carrinho:', error);
+    itensCarrinho = [];
+  }
+
+  // Identificar o plano e o pacote adicional
+  const planoSelecionado = itensCarrinho.find(
+    item => item.type === 'plano'
+  );
+
+  const adicionalSelecionado = itensCarrinho.find(
+    item => item.type === 'adicional'
+  );
+
+  console.log('Plano selecionado:', planoSelecionado);
+  console.log('Adicional selecionado:', adicionalSelecionado);
+
+  // ---------- INTEGRAÇÃO COM A API DE COMPRAS ---------- //
+  async function enviarCompra(metodo) {
+    const token = sessionStorage.getItem('orange_token');
+
+    if (!token) {
+      alert('Sua sessão expirou. Faça login novamente.');
+      window.location.replace('loginMembros.html');
       return;
     }
 
-    form.addEventListener('submit', (event) => {
+    if (!planoSelecionado) {
+      alert('Selecione um plano antes de continuar.');
+      return;
+    }
+
+    const dadosCompra = {
+      planoId: planoSelecionado.id,
+      adicionalId: adicionalSelecionado
+        ? adicionalSelecionado.id
+        : null,
+      metodo
+    };
+
+    try {
+      const resposta = await fetch('http://localhost:3000/api/compras', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(dadosCompra)
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(
+          dados.mensagem || 'Não foi possível registrar a compra.'
+        );
+      }
+
+      console.log('Compra registrada:', dados);
+
+      alert(
+        'Compra registrada com sucesso! O pagamento está pendente de confirmação pelo administrador.'
+      );
+
+    } catch (error) {
+      console.error('Erro ao registrar compra:', error);
+      alert(error.message);
+    }
+  }
+
+  // ---------- ENVIO DO FORMULÁRIO PIX ---------- //
+  const pixForm = document.getElementById('pixForm');
+
+  if (pixForm) {
+    pixForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      const botaoPix = pixForm.querySelector('button[type="submit"]');
+
+      if (botaoPix.disabled) {
         return;
       }
 
-      alert(mensagem);
+      if (!pixForm.checkValidity()) {
+        pixForm.reportValidity();
+        return;
+      }
+
+      botaoPix.disabled = true;
+
+      try {
+        await enviarCompra('PIX');
+      } finally {
+        botaoPix.disabled = false;
+      }
     });
   }
 
-  configurarFormulario(
-    'pixForm',
-    'Dados do Pix validados com sucesso! Esta é apenas uma demonstração.'
-  );
-
-  configurarFormulario(
-    'boletoForm',
-    'Dados do boleto validados com sucesso! Esta é apenas uma demonstração.'
-  );
-
-  configurarFormulario(
-    'cardPaymentForm',
-    'Dados do cartão validados com sucesso! Esta é apenas uma demonstração.'
-  );
-
   const totalArmazenado = localStorage.getItem('total') || '0';
 
-const totalNumerico = Number(
-  totalArmazenado
-    .replace(/[^\d,.-]/g, '')
-    .replace(/\./g, '')
-    .replace(',', '.')
-);
+  const totalNumerico = Number(
+    totalArmazenado
+      .replace(/[^\d,.-]/g, '')
+      .replace(/\./g, '')
+      .replace(',', '.')
+  );
 
-const total = Number.isFinite(totalNumerico)
-  ? totalNumerico.toLocaleString('pt-BR', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    })
-  : '0,00';
+  const total = Number.isFinite(totalNumerico)
+    ? totalNumerico.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    : '0,00';
 
   const paymentValues = {
     pix: document.getElementById('valorPix'),

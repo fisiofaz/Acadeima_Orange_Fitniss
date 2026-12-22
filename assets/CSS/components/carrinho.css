@@ -113,7 +113,6 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border: 1px solid #b2b3b3;
   border-radius: .2rem;
   font-size: .1rem;
   color: transparent;
@@ -201,6 +200,26 @@
   width: 100%;
 }
 
+/* Alinhamento dos pacotes de adicionais */
+.addons-card__preco .plan-card-a__col:first-child {
+  flex: 1;
+  min-width: 0;
+  flex-shrink: 1;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.addons-card__preco .plan-card-a__col:last-child {
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.addons-card__preco .plan-card-a__plan-name {
+  font-size: 2rem;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
 .addons-card__top-card .plan-card-a__description {
   font-size: 1.8rem;
   text-align: justify;
@@ -251,18 +270,23 @@
 #cart li {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
+  width: 100%;
 }
 
 #cart li span {
+  flex: 1;
+  min-width: 0;
   font-size: 1.4rem;
   font-weight: 400;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 #cart li strong {
-  font-size: 1.8rem;
+  flex-shrink: 0;
+  font-size: 1.6rem;
   font-weight: 800;
   white-space: nowrap;
   color: var(--color-primary);

@@ -38,6 +38,9 @@ app.use("/api/auth", require("./routes/auth"));
 // Rotas de agendamentos
 app.use("/api/agendamentos", require("./routes/agendamentos"));
 
+// Rotas de compras
+app.use("/api/compras", require("./routes/compras"));
+
 // Rotas administrativas
 app.use("/api/admin", require("./routes/admin"));
 

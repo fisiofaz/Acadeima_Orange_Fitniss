@@ -179,7 +179,6 @@ router.get("/professores", async (req, res) => {
 });
 
 // Editar dados de um professor
-
 router.put("/professores/:id", async (req, res) => {
   const { id } = req.params;
   const { username, email, especialidade, biografia, ativo } = req.body;
