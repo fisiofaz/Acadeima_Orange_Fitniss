@@ -134,7 +134,7 @@
               <small>CPF/CNPJ</small>
         
               <div class="form__pagamento-chavePix-imput">
-                <input type="text" id="chavePix" name="chavePix" placeholder="999.999.999-99" autocomplete="off">
+                <input type="text" id="chavePix" name="chavePix" placeholder="CPF/CNPJ (opcional)" autocomplete="off">
               </div>
             </div>
         
@@ -155,12 +155,12 @@
                   <img src="../images/visa.png" alt="Bandeira do cartão">
                 </div>
         
-                <div class="card-number-box">################</div>
+                <div class="card-number-box">**** **** **** ****</div>
         
                 <div class="flexbox">
                   <div class="box">
                     <span>Nº do cartão</span>
-                    <div class="card-holder-name">Nome do titular</div>
+                    <div class="card-holder-name">ORANGE FITNESS</div>
                   </div>
         
                   <div class="box">
@@ -177,28 +177,40 @@
                 <div class="stripe"></div>
                 <div class="box">
                   <span>CVV</span>
-                  <div class="cvv-box"></div>
+                  <div class="cvv-box">***</div>
                   <img src="../images/visa.png" alt="Bandeira do cartão">
                 </div>
               </div>
             </div>
         
             <form id="cardPaymentForm">
-              <div class="inputBox">
+            
+              <p class="form__cartao-aviso">
+                Demonstração: utilize somente dados fictícios.
+                Não informe dados de um cartão real.
+              </p>
+            
+              <div class="form__cartaoCredit">
                 <label for="numeroCartaoCartao">Número do cartão</label>
-                <input type="text" maxlength="19" class="card-number-input" id="numeroCartaoCartao" autocomplete="cc-number"
-                  inputmode="numeric" required>
+                <div class="form__cartaoCredit-imput">
+                  <input type="text" id="numeroCartaoCartao" class="card-number-input" placeholder="0000 0000 0000 0000"
+                    maxlength="19" inputmode="numeric" autocomplete="off" required>
+                </div>
               </div>
-        
-              <div class="inputBox">
+            
+              <div class="form__cartaoCredit">
                 <label for="nomeTitularCartao">Nome do titular</label>
-                <input type="text" class="card-holder-input" id="nomeTitularCartao" autocomplete="cc-name" required>
+                <div class="form__cartaoCredit-imput">
+                  <input type="text" id="nomeTitularCartao" class="card-holder-input" placeholder="NOME FICTÍCIO" maxlength="40"
+                    autocomplete="off" required>
+                </div>
               </div>
-        
+            
               <div class="flexbox">
-                <div class="inputBox">
-                  <label for="mesCartao">Expira mês</label>
-                  <select name="mesCartao" id="mesCartao" class="month-input" autocomplete="cc-exp-month" required>
+            
+                <div class="form__cartaoCredit">
+                  <label for="mesCartao">Mês</label>
+                  <select id="mesCartao" class="month-input" required>
                     <option value="" selected disabled>Mês</option>
                     <option value="01">01</option>
                     <option value="02">02</option>
@@ -214,40 +226,36 @@
                     <option value="12">12</option>
                   </select>
                 </div>
-        
-                <div class="inputBox">
-                  <label for="anoCartao">Expira ano</label>
-                  <select name="anoCartao" id="anoCartao" class="year-input" autocomplete="cc-exp-year" required>
+            
+                <div class="form__cartaoCredit">
+                  <label for="anoCartao">Ano</label>
+                  <select id="anoCartao" class="year-input" required>
                     <option value="" selected disabled>Ano</option>
-                    <option value="2026">2026</option>
-                    <option value="2027">2027</option>
-                    <option value="2028">2028</option>
-                    <option value="2029">2029</option>
-                    <option value="2030">2030</option>
-                    <option value="2031">2031</option>
-                    <option value="2032">2032</option>
-                    <option value="2033">2033</option>
-                    <option value="2034">2034</option>
-                    <option value="2035">2035</option>
-                    <option value="2036">2036</option>
+                    <option value="27">2027</option>
+                    <option value="28">2028</option>
+                    <option value="29">2029</option>
+                    <option value="30">2030</option>
+                    <option value="31">2031</option>
                   </select>
                 </div>
-        
-                <div class="inputBox">
+            
+                <div class="form__cartaoCredit">
                   <label for="codigoSegurancaCartao">CVV</label>
-                  <input type="password" maxlength="4" class="cvv-input" id="codigoSegurancaCartao" autocomplete="cc-csc"
-                    inputmode="numeric" required>
+                  <input type="text" id="codigoSegurancaCartao" class="cvv-input" placeholder="000" maxlength="3"
+                    inputmode="numeric" autocomplete="off" required>
                 </div>
+            
               </div>
-        
+            
               <div class="form__cartaoCredit">
-                <small>Valor em R$</small>
-                <div class="form__cartaoCredit-imput">
-                  <input type="text" id="valorCartao" name="valorCartao" readonly required>
-                </div>
+                <label for="valorCartao">Valor em R$</label>
+                <input type="text" id="valorCartao" name="valorCartao" readonly required>
               </div>
-        
-              <button type="submit" class="submit-btn">Pagamento</button>
+            
+              <button type="submit" class="submit-btn">
+                REGISTRAR PAGAMENTO
+              </button>
+            
             </form>
         
           </div>
@@ -280,8 +288,7 @@
               <small>CPF/CNPJ</small>
         
               <div class="form__pagamento-boleto-imput">
-                <input type="text" id="boleto" name="boleto" placeholder="999.999.999-99" inputmode="numeric" autocomplete="off"
-                  required>
+                <input type="text" id="boleto" name="boleto" placeholder="CPF/CNPJ (opcional)" inputmode="numeric" autocomplete="off">
               </div>
             </div>
         

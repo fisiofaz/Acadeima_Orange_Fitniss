@@ -3,179 +3,213 @@
     box-sizing: border-box;
 }
 
-.containerCard{
+.containerCard {
     width: 100%;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-flow: column;
-    padding-bottom: 6rem;
+    padding: 2rem 1.5rem 6rem;
 }
 
-.containerCard form{
+.containerCard form {
     background: #fff;
-    border-radius: .5rem;
-    box-shadow: 0 1rem 1.5rem rgba(0,0,0,.1);
-    padding: 2rem;
+    border-radius: .8rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .15);
+    padding: 16rem 2.5rem 2.5rem;
     width: min(60rem, 100%);
-    padding-top: 16rem;
 }
 
-.containerCard form .inputBox{
-    margin-top: 2rem;
+.containerCard form .form__cartaoCredit {
+    margin-top: 1.8rem;
+    flex: 1 1 15rem;
+    min-width: 0;
 }
 
-.containerCard form .inputBox span{
+.containerCard form .form__cartaoCredit label {
     display: block;
-    color:#999;
-    padding-bottom: .5rem;
-    font-size: 1.6rem;
-    font-weight: 600;
-}
-
-.containerCard form .inputBox input,
-.containerCard form .inputBox select{
-    width: 100%;
-    padding: 1rem;
-    border-radius: 1rem;
-    border:1px solid rgba(0,0,0,.3);
-    color:#444;
-}
-
-.containerCard form .inputBox label {
-    display: block;
-    color: #444;
+    color: #333;
     padding-bottom: .8rem;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     font-weight: 700;
 }
 
-.containerCard form .flexbox{
-    display: flex;
-    gap:1.5rem;
-}
-
-.containerCard form .flexbox .inputBox{
-    flex:1 1 15rem;
-}
-
-.containerCard form .submit-btn{
+.containerCard form .form__cartaoCredit-imput {
     width: 100%;
-    background:linear-gradient(45deg, blueviolet, deeppink);
-    margin-top: 2rem;
-    padding: 1rem;
-    font-size: 2rem;
-    color:#fff;
-    border-radius: 1rem;
+}
+
+.containerCard form .form__cartaoCredit input,
+.containerCard form .form__cartaoCredit select {
+    width: 100%;
+    min-height: 4.5rem;
+    padding: 1rem 1.2rem;
+    border-radius: .6rem;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+    font-size: 1.5rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.containerCard form .form__cartaoCredit input:focus,
+.containerCard form .form__cartaoCredit select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 .2rem rgba(231, 81, 11, .15);
+}
+
+.containerCard form .form__cartaoCredit input[readonly] {
+    background: #f3f3f3;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+.containerCard form .flexbox {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.containerCard form .flexbox .form__cartaoCredit {
+    flex: 1 1 0;
+}
+
+.containerCard form .form__cartao-aviso {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    border-left: .4rem solid var(--color-primary);
+    border-radius: .4rem;
+    background: #fff3ed;
+    color: #7a3518;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+.containerCard form .submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg,
+            var(--color-primary),
+            var(--color-secondary));
+    margin-top: 2.5rem;
+    padding: 1.3rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    border: none;
+    border-radius: .6rem;
     cursor: pointer;
     transition: .2s linear;
 }
 
-.containerCard form .submit-btn:hover{
-    letter-spacing: 2px;
-    opacity: .8;
+.containerCard form .submit-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
 }
 
-.containerCard .card-container{
+.containerCard .card-container {
     margin-bottom: -15rem;
     position: relative;
     height: 25rem;
     width: min(40rem, 100%);
+    flex-shrink: 0;
 }
 
-.containerCard .card-container .front{
+.containerCard .card-container .front {
     position: absolute;
     height: 100%;
     width: 100%;
-    top: 0; left: 0;
-    background:linear-gradient(45deg, blueviolet, deeppink);
-    border-radius: .5rem;
+    top: 0;
+    left: 0;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+    border-radius: .8rem;
     backface-visibility: hidden;
-    box-shadow: 0 1.5rem 2.5rem rgba(0,0,0,.2);
-    padding:2rem;
-    transform:perspective(1000px) rotateY(0deg);
-    transition:transform .4s ease-out;
+    box-shadow: 0 1.5rem 2.5rem rgba(0, 0, 0, .2);
+    padding: 2rem;
+    transform: perspective(1000px) rotateY(0deg);
+    transition: transform .4s ease-out;
 }
 
-.containerCard .card-container .front .image{
+.containerCard .card-container .front .image {
     display: flex;
-    align-items:center;
+    align-items: center;
     justify-content: space-between;
     padding-top: 1rem;
 }
 
-.containerCard .card-container .front .image img{
+.containerCard .card-container .front .image img {
     height: 5rem;
 }
-.containerCard .card-container .front .card-number-box{
-    padding:3rem 0;
+
+.containerCard .card-container .front .card-number-box {
+    padding: 3rem 0;
     font-size: 2.2rem;
-    color:#fff;
+    color: #fff;
 }
 
-.containerCard .card-container .front .flexbox{
+.containerCard .card-container .front .flexbox {
     display: flex;
 }
 
-.containerCard .card-container .front .flexbox .box:nth-child(1){
+.containerCard .card-container .front .flexbox .box:nth-child(1) {
     margin-right: auto;
 }
 
-.containerCard .card-container .front .flexbox .box{
-    font-size: 15px;
-    color:#fff;
+.containerCard .card-container .front .flexbox .box {
+    font-size: 1.5rem;
+    color: #fff;
 }
 
-.containerCard .card-container .back{
+.containerCard .card-container .back {
     position: absolute;
-    top:0; left: 0;
+    top: 0;
+    left: 0;
     height: 100%;
     width: 100%;
-    background:linear-gradient(45deg, blueviolet, deeppink);
-    border-radius: 5px;
-    padding: 20px 0;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+    border-radius: .8rem;
+    padding: 2rem 0;
     text-align: right;
     backface-visibility: hidden;
-    box-shadow: 0 15px 25px rgba(0,0,0,.2);
-    transform:perspective(1000px) rotateY(180deg);
-    transition:transform .4s ease-out;
+    box-shadow: 0 1.5rem 2.5rem rgba(0, 0, 0, .2);
+    transform: perspective(1000px) rotateY(180deg);
+    transition: transform .4s ease-out;
 }
 
-.containerCard .card-container .back .stripe{
+.containerCard .card-container .back .stripe {
     background: #000;
     width: 100%;
-    margin: 10px 0;
-    height: 50px;
+    margin: 1rem 0;
+    height: 5rem;
 }
 
-.containerCard .card-container .back .box{
-    padding: 0 20px;
+.containerCard .card-container .back .box {
+    padding: 0 2rem;
 }
 
-.containerCard .card-container .back .box span{
-    color:#fff;
-    font-size: 15px;
+.containerCard .card-container .back .box span {
+    color: #fff;
+    font-size: 1.5rem;
 }
 
-.containerCard .card-container .back .box .cvv-box{
-    height: 50px;
-    padding: 10px;
-    margin-top: 5px;
-    color:#333;
+.containerCard .card-container .back .box .cvv-box {
+    height: 5rem;
+    padding: 1rem;
+    margin-top: .5rem;
+    color: #333;
     background: #fff;
-    border-radius: 5px;
+    border-radius: .5rem;
     width: 100%;
 }
 
 .containerCard .card-container .back .box img {
-    margin-top: 30px;
-    height: 30px;
+    margin-top: 3rem;
+    height: 3rem;
 }
 
 @media (max-width: 600px) {
     .containerCard {
-        padding: 0 1.5rem 4rem;
+        padding: 2rem 1.5rem 4rem;
     }
 
     .containerCard .card-container {
@@ -184,6 +218,10 @@
 
     .containerCard form {
         padding: 14rem 1.5rem 2rem;
+    }
+
+    .containerCard form .flexbox {
+        gap: 1rem;
     }
 }
 
@@ -194,6 +232,14 @@
 
     .containerCard .card-container .front .card-number-box {
         font-size: 1.8rem;
+    }
+
+    .containerCard form .flexbox {
+        flex-wrap: wrap;
+    }
+
+    .containerCard form .flexbox .form__cartaoCredit {
+        flex: 1 1 10rem;
     }
 }
 

@@ -114,6 +114,66 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ---------- ENVIO DO FORMULÁRIO BOLETO ---------- //
+  const boletoForm = document.getElementById('boletoForm');
+
+  if (boletoForm) {
+    boletoForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const botaoBoleto = boletoForm.querySelector(
+        'button[type="submit"]'
+      );
+
+      if (botaoBoleto.disabled) {
+        return;
+      }
+
+      if (!boletoForm.checkValidity()) {
+        boletoForm.reportValidity();
+        return;
+      }
+
+      botaoBoleto.disabled = true;
+
+      try {
+        await enviarCompra('BOLETO');
+      } finally {
+        botaoBoleto.disabled = false;
+      }
+    });
+  }
+
+    // ---------- ENVIO DO FORMULÁRIO CARTÃO ---------- //
+  const cardPaymentForm = document.getElementById('cardPaymentForm');
+
+  if (cardPaymentForm) {
+    cardPaymentForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const botaoCartao = cardPaymentForm.querySelector(
+        'button[type="submit"]'
+      );
+
+      if (botaoCartao.disabled) {
+        return;
+      }
+
+      if (!cardPaymentForm.checkValidity()) {
+        cardPaymentForm.reportValidity();
+        return;
+      }
+
+      botaoCartao.disabled = true;
+
+      try {
+        await enviarCompra('CARTAO');
+      } finally {
+        botaoCartao.disabled = false;
+      }
+    });
+  }
+
   const totalArmazenado = localStorage.getItem('total') || '0';
 
   const totalNumerico = Number(
